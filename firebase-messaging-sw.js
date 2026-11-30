@@ -18,7 +18,7 @@ firebase.messaging().onBackgroundMessage(p => {
     requireInteraction: urgent,                       // urgent ones stay until handled
     silent: false,
     timestamp: +d.ts || Date.now(),
-    icon: d.icon || 'rakwalkin.png',
+    icon: d.icon || 'retail-icon-192.png',
     badge: 'notif-badge.png',                         // small white icon in the status bar
     vibrate: urgent ? [160, 70, 160, 70, 160] : [60, 40, 60],   // the phone's own notification sound plays as well
     actions: msg ? [{ action: 'ack', title: '✓ Got it' }, { action: 'open', title: 'Open app' }] : [{ action: 'open', title: 'Open app' }],
