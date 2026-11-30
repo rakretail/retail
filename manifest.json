@@ -7,7 +7,7 @@
   "theme_color": "#006666",
   "icons": [
     {
-      "src": "rakwalkin.png",
+      "src": "retail-icon-192.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
