@@ -48,7 +48,7 @@ self.addEventListener("push", e => {
     let d = {};
     try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data && e.data.text() }; }
     e.waitUntil(self.registration.showNotification(d.title || "Message from head office", {
-        body: d.body || "", icon: d.icon || "rakwalkin.png", badge: "rakwalkin.png", tag: d.tag || "push", renotify: true,
+        body: d.body || "", icon: d.icon || "retail-icon-192.png", badge: "retail-icon-192.png", tag: d.tag || "push", renotify: true,
         requireInteraction: !!d.urgent, data: { url: d.url || self.registration.scope }
     }));
 });
