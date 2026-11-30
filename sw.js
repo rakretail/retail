@@ -1,8 +1,8 @@
-/* RAK Walk-in Tracker · service worker (v3)
+/* RAK Walk-in Tracker · service worker (v4)
    - Network-first for pages, so a new upload is picked up straight away; the cached copy is only used offline.
    - Opens / focuses the app when someone taps a notification (head-office messages, inactivity alerts).
    Put this file next to the showroom pages and retail.html (same folder as today's sw.js). */
-const CACHE = "rak-walkin-v3";
+const CACHE = "rak-walkin-v4";
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil((async () => {
@@ -48,7 +48,7 @@ self.addEventListener("push", e => {
     let d = {};
     try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data && e.data.text() }; }
     e.waitUntil(self.registration.showNotification(d.title || "Message from head office", {
-        body: d.body || "", icon: d.icon || "retail-icon-192.png", badge: "retail-icon-192.png", tag: d.tag || "push", renotify: true,
+        body: d.body || "", icon: d.icon || "retail-icon-192.png?v=2", badge: "retail-icon-192.png?v=2", tag: d.tag || "push", renotify: true,
         requireInteraction: !!d.urgent, data: { url: d.url || self.registration.scope }
     }));
 });

@@ -12,9 +12,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="RAK Retail">
 <meta name="application-name" content="RAK Retail">
-<link rel="icon" type="image/png" href="retail-icon-192.png">
-<link rel="apple-touch-icon" href="retail-icon-192.png">
-<link rel="manifest" href="retail.webmanifest">
+<link rel="icon" type="image/png" href="retail-icon-192.png?v=2">
+<link rel="apple-touch-icon" href="retail-icon-192.png?v=2">
+<link rel="manifest" href="retail.webmanifest?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -3745,7 +3745,7 @@ $('#mList').addEventListener('click',e=>{ const s=e.target.closest('[data-stop]'
 mLoad().catch(()=>{});                                               // fills the live-count badge on the button
 setInterval(()=>{ if(!document.hidden) mLoad().catch(()=>{}) },2*60e3);
 /* ───────── v3 · alerts (system notifications, like an email alert) ───────── */
-const APP_ICON=new URL('retail-icon-192.png',location.href).href;
+const APP_ICON=new URL('retail-icon-192.png?v=2',location.href).href;
 const notifSupported=()=>'Notification' in window, notifOK=()=>notifSupported()&&Notification.permission==='granted';
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const isStandalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true}catch(_){return false}};
@@ -3878,7 +3878,7 @@ setInterval(()=>{ if(!CTX)return; if(document.hidden) idleNotify(idleData()); el
       :mode==='ios'?(iosOther?`Open this page in ${B('Safari')}, tap ${share} ${B('Share')}, then ${B('Add to Home Screen')}.`:`Tap ${share} ${B('Share')} in the toolbar, then ${B('Add to Home Screen')}. Needed for alerts on iPhone.`)
       :mode==='mac'?`In Safari choose ${B('File → Add to Dock')}.`
       :`Open the browser menu and choose ${B('Install app')} or ${B('Add to Home screen')}.`;
-    bar.innerHTML=`<img class="ib-ic" src="retail-icon-192.png" alt="" onerror="this.src='${APP_ICON}'"><div class="ib-txt"><b>Install RAK Retail</b><small>${t}</small></div>${mode==='native'?'<button class="ib-go" type="button" data-ib="go">Install</button>':''}<button class="ib-x" type="button" data-ib="x" aria-label="Not now">✕</button>`;
+    bar.innerHTML=`<img class="ib-ic" src="retail-icon-192.png?v=2" alt="" onerror="this.src='${APP_ICON}'"><div class="ib-txt"><b>Install RAK Retail</b><small>${t}</small></div>${mode==='native'?'<button class="ib-go" type="button" data-ib="go">Install</button>':''}<button class="ib-x" type="button" data-ib="x" aria-label="Not now">✕</button>`;
     bar.hidden=false; open=true; document.body.classList.add('has-ib'); requestAnimationFrame(()=>requestAnimationFrame(()=>bar.classList.add('show')));
   }
   function hide(snooze){ open=false; bar.classList.remove('show'); document.body.classList.remove('has-ib'); setTimeout(()=>{if(!open)bar.hidden=true},400); if(snooze)try{localStorage.setItem('rakInstallSnooze',Date.now())}catch(_){} }
