@@ -1786,6 +1786,30 @@ body:not(.first) .eok>.eo,body:not(.first) .ops-k>.ok-t,body:not(.first) .net-gr
 }
 @media print{:root[data-palette="maison"] body::before,:root[data-palette="maison"] body::after{display:none}}
 </style>
+<style id="v34-plus">
+/* ===== v3.4 additions: Bravo of the month, Retail Pulse, level cards ===== */
+#bravoStrip{position:relative;overflow:hidden;border-radius:22px;padding:16px 18px;color:#F3ECDD;background:radial-gradient(420px 200px at 92% -10%,rgba(230,205,156,.42),transparent 70%),linear-gradient(160deg,#1A2F52,#0E1A2E 55%,#080F1C);border:1px solid rgba(230,205,156,.25);box-shadow:0 22px 44px -26px rgba(8,15,28,.9)}
+#bravoStrip[hidden]{display:none!important}
+.bvs-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.bvs-h b{font:700 16px/1.2 var(--fd,inherit)} .bvs-h small{margin-left:auto;font-size:11px;font-weight:700;color:rgba(243,236,221,.6)}
+.bvs-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.bvs{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(231,214,178,.16);animation:bvIn .6s cubic-bezier(.16,1,.3,1) both}
+.bvs b{display:block;font-size:13px} .bvs small{font-size:11px;color:rgba(243,236,221,.6)}
+.bvs-t{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#F6E7C1,#C9A96E 45%,#A8854B);box-shadow:0 0 16px rgba(230,205,156,.5);animation:bvGlow 2.4s ease-in-out infinite}
+@keyframes bvGlow{50%{box-shadow:0 0 0 4px rgba(214,180,122,.2),0 0 22px rgba(214,180,122,.9)}}
+@keyframes bvIn{from{opacity:0;transform:translateY(10px)}}
+.bv-top{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+.bv-m{font-size:15px}
+.bv-rows{display:grid;gap:8px}
+.bv-row{display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(170px,1fr) minmax(180px,1.4fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;border:1px solid var(--border);background:var(--surface-2,rgba(255,255,255,.5))}
+.bv-row.done{border-color:rgba(201,169,110,.55);background:linear-gradient(90deg,rgba(230,205,156,.22),transparent)}
+.bv-s b{display:block;font-size:13.5px} .bv-s small{font-size:11.5px;color:var(--muted)}
+.bv-sel,.bv-note{width:100%;min-width:0;padding:9px 10px;border-radius:11px;border:1px solid var(--border);background:var(--surface,#fff);color:inherit;font:inherit;font-size:13px}
+@media (max-width:860px){.bv-row{grid-template-columns:1fr 1fr}.bv-s{grid-column:1/-1}}
+/* level cards in every grid */
+.grid>.card,.net-grid>*,.ops-k>*,.net-sum>*,.cmp-2col>*,.cmp-kpis>*,.recs>*{height:100%}
+.net-grid>.nt{display:flex;flex-direction:column} .net-grid>.nt>:last-child{margin-top:auto}
+</style>
 </head>
 <body>
 <div id="hqLock" role="dialog" aria-modal="true" aria-label="Sign in">
@@ -1938,8 +1962,9 @@ body:not(.first) .eok>.eo,body:not(.first) .ops-k>.ok-t,body:not(.first) .net-gr
   <div class="hpanels" id="hpanels" hidden></div>
   <div class="tick" id="ticker" hidden></div>
     </section>    </section>
+    <section id="bravoStrip" data-keep hidden><div class="bvs-h"><span>🏆</span><b>Bravo of the month</b><small></small></div><div class="bvs-list"></div></section>
     <section id="aiSec" data-keep>
-      <div class="sh"><h2><span class="ai-spark" aria-hidden="true">✦</span>AI briefing</h2><span id="aiSub"></span></div>
+      <div class="sh"><h2><span class="ai-spark" aria-hidden="true">✦</span>Management Briefing</h2><span id="aiSub"></span></div>
       <div class="ai" id="aiBrief"></div>
     </section>
     <section>
@@ -1948,7 +1973,7 @@ body:not(.first) .eok>.eo,body:not(.first) .ops-k>.ok-t,body:not(.first) .net-gr
       <div class="grid eok" id="eoKpis" data-keep></div>
     </section>
     <section>
-      <div class="sh"><h2>AI insights · what stands out</h2><span id="insSub">Generated from every entry in this selection</span></div>
+      <div class="sh"><h2>Retail Pulse · what stands out</h2><span id="insSub">Generated from every entry in this selection</span></div>
       <div class="card ins-card"><ul class="ins" id="insights"></ul></div>
     </section>
     <section id="netOpsSec" data-keep><div class="sh"><h2>Network operations · today</h2><span id="netOpsSub"></span></div><div class="ops-k" id="netOps"></div></section>
@@ -2086,6 +2111,10 @@ body:not(.first) .eok>.eo,body:not(.first) .ops-k>.ok-t,body:not(.first) .net-gr
     <section data-keep>
       <div class="sh"><h2>Alerts on this device</h2></div>
       <div class="card push-card" id="pushCard"></div>
+    </section>
+    <section id="bravoSec" data-keep>
+      <div class="sh"><h2>Bravo of the month</h2><span>Choose for any showroom</span></div>
+      <div class="card" id="bravoHQ"></div>
     </section>
     <section data-keep>
       <div class="sh"><h2>Head-office messaging</h2></div>
@@ -4984,6 +5013,54 @@ el('hqMOut').onclick=()=>{ menu.hidden=true; logout(); };
   setTimeout(()=>el('hqPin').focus(),80);
 })();
 })();
+</script>
+<script id="v34-plus-js">
+/* =====================================================================
+   v3.4 additions — Bravo of the month (head office chooses for any showroom)
+   A Bravo chosen on any day of a month is saved as the Bravo of the PREVIOUS month,
+   under stores/{id}/settings/bravo/{YYYY-MM}. The showroom page shows it on the card and in its Live Feed.
+   ===================================================================== */
+(function(){
+  const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const p2=n=>String(n).padStart(2,'0');
+  const bKey=()=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-1);return d.getFullYear()+'-'+p2(d.getMonth()+1)};
+  const kLbl=k=>MONTHS[+k.slice(5)-1]+' '+k.slice(0,4);
+  const cur=id=>{const b=S.cfg&&S.cfg[id]&&S.cfg[id].bravo; const k=bKey(); return b&&b[k]&&b[k].name?b[k]:null};
+  function counts(id,k){const [y,m]=k.split('-').map(Number),f=new Date(y,m-1,1).getTime(),t=new Date(y,m,1).getTime(),o={};
+    (S.recs||[]).forEach(r=>{if(r.s===id&&r.t>=f&&r.t<t)o[r.e]=(o[r.e]||0)+r.c}); return o}
+  let drawn='', strip='', lastMsg=['',''];
+  function draw(){
+    const box=document.getElementById('bravoHQ'), st=document.getElementById('bravoStrip'); if(!box) return;
+    const k=bKey(), ids=[...(S.allStores||[])];
+    const sig=k+'|'+ids.map(id=>{const b=cur(id);return id+':'+(b?b.name+b.note+b.by:'')+':'+(S.roster[id]||[]).length}).join(',')+'|'+(S.recs||[]).length;
+    // overview strip
+    const won=ids.map(id=>[id,cur(id)]).filter(x=>x[1]);
+    const sh=won.map(([id,b])=>`<div class="bvs"><span class="bvs-t">🏆</span><div><b>${esc(b.name)}</b><small>${esc(short(id))}</small></div></div>`).join('');
+    if(st){ if(sh!==strip){strip=sh; st.querySelector('.bvs-list').innerHTML=sh; st.querySelector('.bvs-h small').textContent=`Bravo of ${kLbl(k)} · ${won.length} of ${ids.length} showrooms`;} st.hidden=!won.length }
+    if(sig===drawn||box.contains(document.activeElement)) return; drawn=sig;
+    box.innerHTML=`<div class="bv-top"><span class="bv-m">🏆 Bravo of <b>${esc(kLbl(k))}</b></span><span class="note">Chosen on sales performance and overall contribution. Whatever day you choose, it counts for the previous month and shows on the showroom's cards and Live Feed all this month.</span></div>
+      <div class="bv-rows">${ids.map(id=>{const b=cur(id),c=counts(id,k),ros=[...(S.roster[id]||[])].sort((x,y)=>(c[y]||0)-(c[x]||0)||x.localeCompare(y));
+        return `<div class="bv-row${b?' done':''}" data-id="${esc(id)}"><div class="bv-s"><b>${esc(short(id))}</b><small>${b?`🏆 ${esc(b.name)} · by ${esc(b.by||'—')}`:'Not chosen yet'}</small></div>
+          <select class="bv-sel" aria-label="Executive for ${esc(short(id))}">${ros.map((n,i)=>`<option value="${esc(n)}"${b?(b.name===n?' selected':''):(i===0?' selected':'')}>${esc(n)} — ${Math.max(0,c[n]||0)}</option>`).join('')||'<option value="">No executives</option>'}</select>
+          <input class="bv-note" maxlength="120" placeholder="Reason (shown in the Live Feed)" value="${b&&b.note?esc(b.note):''}">
+          <button class="btn${b?'':' pri'} bv-go" type="button"${ros.length?'':' disabled'}>${b?'Update':'Announce'}</button></div>`}).join('')}</div>
+      <p class="mmsg${lastMsg[1]?' '+lastMsg[1]:''}" id="bvMsg">${esc(lastMsg[0])}</p>`;
+  }
+  document.addEventListener('click',async e=>{
+    const b=e.target.closest('.bv-go'); if(!b) return;
+    const row=b.closest('.bv-row'), id=row.dataset.id, name=row.querySelector('.bv-sel').value, note=row.querySelector('.bv-note').value.trim(), k=bKey(), old=cur(id), msg=document.getElementById('bvMsg');
+    if(!name) return;
+    if(old&&old.name!==name&&!confirm(`Replace ${old.name} with ${name} as Bravo of ${kLbl(k)} at ${short(id)}?`)) return;
+    const rec={name,note,by:(()=>{try{return localStorage.getItem('rakHQ_user')}catch(_){return ''}})()||'Head Office',byRole:'hq',ts:Date.now()};
+    b.disabled=true; msg.className='mmsg'; msg.textContent='Saving…';
+    try{ await mPatch({[`stores/${id}/settings/bravo/${k}`]:rec});
+      S.cfg[id]=S.cfg[id]||{}; S.cfg[id].bravo=Object.assign({},S.cfg[id].bravo||{},{[k]:rec}); drawn='';
+      lastMsg=[`🏆 ${name} is Bravo of ${kLbl(k)} at ${short(id)} — it's on their screens now.`,'ok']; draw();
+    }catch(err){ lastMsg=[String(err&&err.message||err).replace('stores/$store/broadcasts','stores/$store/settings'),'err']; msg.className='mmsg err'; msg.textContent=lastMsg[0]; b.disabled=false }
+  });
+  setInterval(()=>{try{draw()}catch(e){}},2000); setTimeout(()=>{try{draw()}catch(e){}},600);
+})();
+
 </script>
 </body>
 </html>
