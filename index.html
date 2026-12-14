@@ -1810,16 +1810,90 @@ body:not(.first) .eok>.eo,body:not(.first) .ops-k>.ok-t,body:not(.first) .net-gr
 .grid>.card,.net-grid>*,.ops-k>*,.net-sum>*,.cmp-2col>*,.cmp-kpis>*,.recs>*{height:100%}
 .net-grid>.nt{display:flex;flex-direction:column} .net-grid>.nt>:last-child{margin-top:auto}
 </style>
+<style id="rak2027">
+/* =====================================================================
+   RAK RETAIL 2027 · Head Office layer — staged loading, data-state
+   badges, reports, system performance. Calm motion, clear status.
+   ===================================================================== */
+:root[data-palette="maison"]{--r27-gold:#CDB07A;--r27-navy:#0B1526}
+/* staged loading screen (real stages, never a fake percentage) */
+#loading.load{padding:56px 0}
+.ld-card{max-width:520px;margin:0 auto;padding:28px 28px 22px;border-radius:22px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);text-align:left}
+.ld-brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.ld-brand b{display:block;font:600 18px/1.1 var(--fd)} .ld-brand small{color:var(--muted);font-size:12px;letter-spacing:.06em}
+.ld-logo{width:46px;height:25px;background:var(--r27-gold,#C9A96E);-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
+.ld-steps{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.ld-steps li{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:600;font-size:14px}
+.ld-steps li i{width:16px;height:16px;border-radius:50%;border:2px solid var(--border);flex:none}
+.ld-steps li.done{color:var(--ink-2)} .ld-steps li.done i{background:var(--good);border-color:var(--good);box-shadow:inset 0 0 0 3px var(--surface)}
+.ld-steps li.now{color:var(--ink)} .ld-steps li.now i{border-color:var(--gold);border-top-color:transparent;animation:r27spin .8s linear infinite}
+.ld-bar{height:4px;border-radius:4px;background:var(--surface-3);margin:16px 0 12px;overflow:hidden}
+.ld-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--r27-gold,#E6CD9C));transition:width .3s}
+.ld-stores{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ld-s{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);border:1px solid var(--border)}
+.ld-s.s-ok{color:var(--up);border-color:color-mix(in srgb,var(--up) 35%,transparent)}
+.ld-s.s-cached{color:var(--ink-2)} .ld-s.s-loading{color:var(--ink);border-color:var(--gold)}
+.ld-s.s-failed,.ld-s.s-stale{color:var(--down);border-color:color-mix(in srgb,var(--down) 40%,transparent)}
+@keyframes r27spin{to{transform:rotate(360deg)}}
+/* data-state notices */
+.banner.info{background:color-mix(in srgb,var(--gold) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--gold) 30%,transparent)}
+.st-tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font:700 10px/1.6 var(--fb);letter-spacing:.04em;vertical-align:middle}
+.st-tag.stale{background:color-mix(in srgb,var(--warn) 15%,transparent);color:var(--warn)}
+/* reports */
+.rep-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.rep-k{padding:12px 14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border)}
+.rep-k span{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rep-k b{display:block;margin-top:4px;font:600 17px/1.25 var(--fb);color:var(--ink)}
+.rep-list{margin:0;padding-left:18px;color:var(--ink-2);font-size:13.5px;line-height:1.7}
+.rep-msg{min-height:20px;margin:10px 0 0;font-weight:700;font-size:13px}
+.rep-msg.ok{color:var(--up)} .rep-msg.err{color:var(--down)} .rep-msg.busy{color:var(--muted)}
+/* system performance */
+.perf-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.perf-g div{padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border)}
+.perf-g span{display:block;font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.04em}
+.perf-g b{font:600 16px/1.3 var(--fb)}
+.perf-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+/* calmer surfaces: depth on hover, no constant motion */
+@media (hover:hover){ .nt,.card.mini,.sc{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s} .nt:hover,.sc:hover{transform:perspective(1000px) translateY(-3px) rotateX(1deg)} }
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important} }
+</style>
+<style id="rak2027-login">
+/* Head Office sign-in — same concept as the showroom PIN screen */
+#hqLock{background:#070B14!important;color:#F3ECDD;overflow-y:auto;display:grid!important;place-items:center}
+#hqLock[hidden]{display:none!important}
+#hqLock::before{content:"";position:fixed;inset:0;pointer-events:none;background:
+  radial-gradient(700px 420px at 85% -5%,rgba(201,169,110,.20),transparent 65%),radial-gradient(700px 500px at 0% 110%,rgba(45,93,138,.28),transparent 65%),
+  linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/56px 56px}
+#hqLock .hq-card{position:relative;width:min(400px,100%);max-width:400px;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:0;text-align:center;animation:hqRise .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes hqRise{from{opacity:0;transform:translateY(16px)}}
+#hqLock .hq-card .logo{height:64px;aspect-ratio:299/160;margin:0 auto;background:#F3ECDD}
+.hq-tag{display:inline-block;margin:22px 0 14px;padding:5px 14px;border:1px solid rgba(201,169,110,.4);border-radius:999px;font:800 10px/1.4 var(--fb);letter-spacing:.24em;text-transform:uppercase;color:#E6CD9C}
+#hqLock .hq-card h1{margin:0;font:700 2.4rem/1.05 var(--fd);letter-spacing:-.03em;color:#FBF6EA}
+#hqLock .hq-card p{margin:10px 0 24px;color:rgba(243,236,221,.6);font-size:.86rem}
+#hqLock #hqPin{width:100%;padding:16px;text-align:center;font:600 1.8rem var(--fb);letter-spacing:.6em;text-indent:.6em;border-radius:16px;border:1px solid rgba(231,214,178,.2);background:rgba(255,255,255,.04);color:#FBF6EA;outline:none;transition:border-color .2s,box-shadow .2s}
+#hqLock #hqPin:focus{border-color:#C9A96E;box-shadow:0 0 0 5px rgba(201,169,110,.14)}
+#hqLock .hq-card .hq-btn{width:100%;margin-top:14px;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,#E6CD9C,#B38C4D);color:#1B140A;font:800 .82rem var(--fb);letter-spacing:.2em;transition:transform .15s,box-shadow .2s}
+#hqLock .hq-card .hq-btn:hover{box-shadow:0 14px 34px -12px rgba(201,169,110,.6);transform:translateY(-1px)}
+#hqLock .hq-card .hq-btn:disabled{opacity:.6;cursor:progress;transform:none}
+#hqLock .hq-err{min-height:20px;margin-top:12px;color:#FF9B94;font-size:.8rem;font-weight:700}
+#hqLock .hq-link{color:rgba(243,236,221,.6)}
+#hqLock .hq-pick button{padding:13px 16px;border-radius:13px;border:1px solid rgba(231,214,178,.16);background:rgba(255,255,255,.04);color:#F3ECDD;font-weight:700}
+#hqLock .hq-pick button:hover{border-color:#C9A96E;background:rgba(201,169,110,.08)}
+#hqLock .hq-sm input,#hqLock select{border-radius:14px;border:1px solid rgba(231,214,178,.2);background:rgba(255,255,255,.04);color:#FBF6EA}
+#hqLock .hq-note{background:rgba(201,169,110,.10);border:1px solid rgba(201,169,110,.25);color:#F3ECDD}
+#hqLock label{color:rgba(243,236,221,.6)}
+@media (min-width:900px) and (hover:hover){ </style>
 </head>
 <body>
 <div id="hqLock" role="dialog" aria-modal="true" aria-label="Sign in">
   <div class="hq-card">
     <div class="logo" role="img" aria-label="RAK Ceramics"></div>
+    <span class="hq-tag">Head Office · UAE Retail</span>
     <div id="hqStepPin">
-      <h1>UAE Retail · Head Office</h1>
-      <p>Enter your 4-digit PIN</p>
-      <input id="hqPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="PIN">
-      <button class="hq-btn" id="hqGo" type="button">Unlock</button>
+      <h1>Welcome back</h1>
+      <p>All 12 showrooms · enter your 4-digit PIN</p>
+      <input id="hqPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••" aria-label="PIN">
+      <button class="hq-btn" id="hqGo" type="button">UNLOCK</button>
       <div class="hq-err" id="hqErr"></div>
     </div>
     <div id="hqStepPick" hidden>
@@ -1892,6 +1966,7 @@ body:not(.first) .eok>.eo,body:not(.first) .ops-k>.ok-t,body:not(.first) .net-gr
     <button type="button" data-tab="timing"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span>Traffic Analytics</span></button>
     <button type="button" data-tab="compare"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Date Comparison</span></button>
     <button type="button" data-tab="health"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg><span>Management &amp; Admin</span><i class="sbd" id="sideIdle" hidden data-keep></i></button>
+    <button type="button" data-tab="reports"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Reports</span></button>
   </nav>
   <div class="side-foot">
     <button type="button" class="side-act" id="sideMsg" data-keep><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Message showrooms</button>
@@ -1908,6 +1983,7 @@ body:not(.first) .eok>.eo,body:not(.first) .ops-k>.ok-t,body:not(.first) .net-gr
     <button class="tab" role="tab" type="button" data-tab="timing" aria-selected="false">Traffic Analytics</button>
     <button class="tab" role="tab" type="button" data-tab="compare" aria-selected="false">Date Comparison</button>
     <button class="tab" role="tab" type="button" data-tab="health" aria-selected="false">Management &amp; Admin<span class="bd" id="tabIdle" hidden data-keep></span></button>
+    <button class="tab" role="tab" type="button" data-tab="reports" aria-selected="false">Reports</button>
   </div>
 </div></nav>
 
@@ -1942,7 +2018,7 @@ body:not(.first) .eok>.eo,body:not(.first) .ops-k>.ok-t,body:not(.first) .net-gr
 
 <main><div class="wrap">
   <div id="banner"></div>
-  <div id="loading" class="load">Loading walk-in data…</div>
+  <div id="loading" class="load" aria-live="polite">Preparing the dashboard…</div>
   <div id="app" hidden>
 
   <!-- ═════════ OVERVIEW ═════════ -->
@@ -2133,17 +2209,30 @@ body:not(.first) .eok>.eo,body:not(.first) .ops-k>.ok-t,body:not(.first) .net-gr
       <div class="card"><div class="del-k" id="delK"></div><div class="tw"><table id="tblDel"></table></div>
         <p class="note" style="margin:12px 0 0">The − button on the showroom pages no longer logs a −1. It deletes the latest entry, and every deletion is listed here with who removed it. Deleted entries are not counted anywhere.</p></div>
     </section>
+    <section id="perfSec" data-keep>
+      <div class="sh"><h2>System performance</h2><span>Measured in this browser for this session</span></div>
+      <div class="card" id="perfCard"></div>
+    </section>
     <section>
       <div class="sh"><h2>Reporting health</h2></div>
       <div class="card"><div class="tw"><table id="tblHealth"></table></div></div>
     </section>
+  </div>
+
+  <!-- ═════════ REPORTS ═════════ -->
+  <div class="pane" data-pane="reports" hidden>
+    <section id="repSec" data-keep>
+      <div class="sh"><h2>Reports</h2><span id="repSub"></span></div>
+      <div class="card" id="repPreview"></div>
+    </section>
     <section id="exportSec">
-      <div class="sh"><h2>Export</h2></div>
+      <div class="sh"><h2>Download</h2><span>Only the selected period, showrooms and channel are exported</span></div>
       <div class="card export">
         <button class="btn pri" id="xXlsx" type="button">Download Excel report (.xlsx)</button>
         <button class="btn" id="xCsv" type="button">Raw entries (.csv)</button>
         <button class="btn" id="xPrint" type="button">Print / save as PDF</button>
       </div>
+      <p class="rep-msg" id="repMsg" role="status" aria-live="polite"></p>
     </section>
   </div>
 
@@ -2605,20 +2694,41 @@ const S={raw:{},roster:{},allStores:[],hidden:new Set(),recs:[],lastKey:{},loade
 /* S.allStores = every showroom in the database (always loaded); S.hidden = showrooms the viewer has unticked;
    S.stores = the showrooms in view, so every chart that loops over S.stores follows the filter automatically.
    S.store stays 'all' or one showroom id (drill-in); it is derived from the selection. */
-Object.defineProperty(S,'stores',{get(){return S.allStores.filter(id=>!S.hidden.has(id))},set(v){S.allStores=v},enumerable:true,configurable:true});
+Object.defineProperty(S,'sel',{get(){return S.allStores.filter(id=>!S.hidden.has(id))},enumerable:false,configurable:true});
+/* a showroom with no data on this device (still loading, or unreachable) is never counted as zero: it is left out and named in a notice */
+Object.defineProperty(S,'stores',{get(){return S.allStores.filter(id=>!S.hidden.has(id)&&(S.demo||S.raw[id]!==undefined))},set(v){S.allStores=v},enumerable:true,configurable:true});
 try{const v=localStorage.getItem('rakCh');if(v==='all'||v==='walkin'||v==='phone')S.ch=v}catch(_){}
 
 /* ───────── data ───────── */
+/* ───────── data · RAK Retail 2027 sync engine ─────────
+   What changed (and why):
+   · Every showroom's entries are kept on this device (IndexedDB) after the first download, so the dashboard opens from
+     saved data in well under a second and then only asks the database for what is new.
+   · The old engine re-downloaded the complete history of all 12 showrooms every 10 minutes and the latest 400 entries of
+     every showroom every 5 minutes. Now: one complete download per showroom per 24 hours (an integrity check), otherwise
+     only the newest entries, and only when the live listener says something changed.
+   · Live listeners deliver the change itself; nothing is fetched again after a notification.
+   · Deleted entries are reconciled from each showroom's deletion log, restored entries are fetched one by one.
+   · No record limit is ever applied to reporting: the cache holds the full history, it is just not downloaded twice. */
+const CACHE_DB='rakhq2027', FULL_MAX_AGE=24*36e5, DELTA_N=400, CONC=6;
+const MET={req:0,bytes:0,t0:performance.now(),gateAt:0,cacheAt:0,firstUseful:0,interactive:0,lastRefresh:0,lastRefreshBytes:0,chartMs:0,fullLoads:0,deltaLoads:0,liveEvents:0};
+S.st={};                        // per showroom: {state:'cached'|'loading'|'ok'|'stale'|'failed', at, full, err}
+S.stage={k:'gate',done:0,total:0};
+const dirty=new Set();
 async function j(url){
   await hqGate;                                   // don't start the timeout clock while someone is still on the PIN screen
   const ac=new AbortController(), tm=setTimeout(()=>ac.abort(),60e3);
-  try{ const r=await dbFetch(url,{cache:'no-store',signal:ac.signal}); if(!r.ok)throw new Error('HTTP '+r.status); return await r.json() }
+  try{ const r=await dbFetch(url,{cache:'no-store',signal:ac.signal}); if(!r.ok)throw new Error('HTTP '+r.status);
+    const txt=await r.text(); MET.req++; MET.bytes+=txt.length; return JSON.parse(txt) }
   finally{ clearTimeout(tm) }
 }
 /* one slow or failed request is retried before it is given up on */
 async function jr(url,tries=2){ let e;
   for(let i=0;i<=tries;i++){ try{ return await j(url) }catch(x){ e=x; if(i<tries) await new Promise(r=>setTimeout(r,700*(i+1))) } }
   throw e; }
+/* run jobs with a ceiling on parallel requests */
+async function pool(items,n,fn){ const q=[...items]; await Promise.all(Array.from({length:Math.min(n,q.length)},async()=>{ while(q.length){ const x=q.shift(); await fn(x) } })) }
+
 function ingest(id,obj){
   const m=S.raw[id]||(S.raw[id]=new Map());
   if(!obj) return;
@@ -2646,56 +2756,128 @@ function delRows(){ const out=[];
     for(const x of (S.legacyDel[id]||[])) out.push(x); }
   return out.sort((a,b)=>b.at-a.at);
 }
-async function loadFull(){
-  let ids=[]; try{ ids=Object.keys(await jr(DB+'/stores.json?shallow=true')||{}) }catch(e){ console.warn('Showroom list failed, using the known list',e) }
-  ids=[...new Set([...ids,...Object.keys(NAMES),...S.allStores])].sort();      // every known showroom is always polled, even if the shallow list misses one
-  const raw={}, okIds=new Set(), failed=[], roster={...S.roster};
-  await Promise.all(ids.map(async id=>{
-    try{
-      const w=await jr(`${DB}/stores/${id}/walkins.json`,2);
-      const [r,lk,cf,lv,dl]=await Promise.all(['executiveList','locks','settings','leave','deletions'].map(k=>jr(`${DB}/stores/${id}/${k}.json`,1).catch(()=>undefined)));
-      if(dl!==undefined) S.dels[id]=dl&&typeof dl==='object'?dl:{};
-      raw[id]=w; okIds.add(id);
-      if(r!==undefined) roster[id]=r?[...new Set(Object.values(r).map(x=>String(x).trim()).filter(Boolean))]:[]; else if(!roster[id]) roster[id]=[];
-      if(lk!==undefined) S.locks[id]=lk&&typeof lk==='object'?lk:{};
-      if(cf!==undefined) S.cfg[id]=cf&&typeof cf==='object'?cf:{};
-      if(lv!==undefined) S.leave[id]=lv&&typeof lv==='object'?lv:{};
-    }catch(e){ failed.push(id); console.error('Showroom load failed:',id,e) }
-  }));
-  if(!okIds.size) throw new Error('No showroom could be loaded');
-  const oldRaw=S.raw, oldKeys=S.lastKey;
-  S.raw={}; S.lastKey={}; S.stores=ids; S.roster=roster;
-  for(const id of ids){
-    if(okIds.has(id)) ingest(id,raw[id]);
-    else if(oldRaw[id]){ S.raw[id]=oldRaw[id]; if(oldKeys[id]) S.lastKey[id]=oldKeys[id] }     // keep what we already had for a showroom that failed this time
-  }
-  S.partial=failed; await loadDuty([...okIds]); rebuild();
-  S.lastFull=failed.length?Date.now()-FULL_EVERY+60e3:Date.now();             // after a failure, try the full load again in about a minute
+/* ── device cache (IndexedDB). Only the fields the dashboard uses are kept; PINs and other secrets never are. ── */
+const IDB=(()=>{ let p=null;
+  const open=()=>p||(p=new Promise((res,rej)=>{ if(!window.indexedDB) return rej(new Error('IndexedDB unavailable'));
+    const r=indexedDB.open(CACHE_DB,1); r.onupgradeneeded=()=>r.result.createObjectStore('stores'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error) }).catch(e=>{p=null;throw e}));
+  const run=(mode,fn)=>open().then(db=>new Promise((res,rej)=>{ const t=db.transaction('stores',mode), rq=fn(t.objectStore('stores')); t.oncomplete=()=>res(rq&&'result' in rq?rq.result:undefined); t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error) }));
+  return{ all:()=>run('readonly',o=>o.getAll()), put:(k,v)=>run('readwrite',o=>o.put(v,k)), clear:()=>run('readwrite',o=>o.clear()) };
+})();
+function packStore(id){ const m=S.raw[id]; if(!m) return null; const rows=[];
+  for(const r of m.values()) rows.push([r.k,r.e,r.c,r.t,r.ty==='phone'?1:0,r.b]);
+  return{v:1,id,rows,lastKey:S.lastKey[id]||'',full:(S.st[id]||{}).full||0,saved:Date.now(),roster:S.roster[id]||null} }
+let saveT=0;
+function saveSoon(id){ if(id) dirty.add(id); clearTimeout(saveT); saveT=setTimeout(saveNow,2500) }
+async function saveNow(){ if(S.demo||!dirty.size) return; const ids=[...dirty]; dirty.clear();
+  for(const id of ids){ const v=packStore(id); if(v) try{ await IDB.put(id,v) }catch(e){ console.warn('Cache save failed',id,e); break } } }
+window.addEventListener('pagehide',()=>{ try{ saveNow() }catch(_){} });
+async function loadCache(){
+  let recs=[]; try{ recs=await IDB.all() }catch(e){ console.warn('No device cache',e); return 0 }
+  let n=0;
+  for(const c of recs){ if(!c||c.v!==1||!c.id||!Array.isArray(c.rows)) continue;
+    const m=S.raw[c.id]=new Map();
+    for(const [k,e,cnt,t,ph,b] of c.rows) m.set(k,{k,s:c.id,e,c:cnt,t,d:dn(t),h:Math.floor(todOf(t)/36e5),tod:todOf(t),ty:ph?'phone':'walkin',b:b||''});
+    S.lastKey[c.id]=c.lastKey||''; if(c.roster) S.roster[c.id]=c.roster;
+    S.st[c.id]={state:'cached',at:c.saved,full:c.full||0}; n++; }
+  if(n){ S.allStores=[...new Set([...Object.keys(NAMES),...recs.map(c=>c&&c.id).filter(Boolean)])].sort(); MET.cacheAt=performance.now() }
+  return n;
 }
-async function loadNew(){
-  const failed=[];
-  await Promise.all(S.allStores.map(async id=>{
-    try{
-      /* the latest 400 entries by key, not "everything after the last key I saw": a device with a wrong clock can no longer hide newer entries */
-      const have=S.raw[id]&&S.raw[id].size, q=have?'?orderBy=%22%24key%22&limitToLast=400':'';
-      const [w,lk,cf,lv,dl]=await Promise.all([jr(`${DB}/stores/${id}/walkins.json${q}`,1),j(`${DB}/stores/${id}/locks.json`).catch(()=>undefined),j(`${DB}/stores/${id}/settings.json`).catch(()=>undefined),j(`${DB}/stores/${id}/leave.json`).catch(()=>undefined),j(`${DB}/stores/${id}/deletions.json`).catch(()=>undefined)]);
-      if(dl!==undefined) S.dels[id]=dl&&typeof dl==='object'?dl:{};
-      if(have&&w&&typeof w==='object'){ const m=S.raw[id]; let lo=null; for(const k in w) if(lo==null||k<lo) lo=k; if(lo!=null) for(const k of [...m.keys()]) if(k>=lo&&!(k in w)) m.delete(k); }   // entries deleted with − disappear here too
-      ingest(id,w); if(lk!==undefined)S.locks[id]=lk||{}; if(cf!==undefined)S.cfg[id]=cf||{}; if(lv!==undefined)S.leave[id]=lv||{};
-    }catch(e){ failed.push(id); console.error('Showroom refresh failed:',id,e) }
-  }));
-  S.partial=failed; await loadDuty(S.allStores); rebuild();
-  if(failed.length&&failed.length===S.allStores.length) throw new Error('No showroom could be refreshed');
-  if(failed.length) S.lastFull=Math.min(S.lastFull,Date.now()-FULL_EVERY+60e3);
+function clearCache(){ return IDB.clear().catch(()=>{}) }
+
+/* ── one showroom ── */
+function mergeFull(id,obj){       // a complete download replaces the showroom's entries; anything newer that arrived meanwhile is kept
+  const old=S.raw[id], maxK=obj?Object.keys(obj).reduce((a,k)=>k>a?k:a,''):'';
+  S.raw[id]=new Map(); S.lastKey[id]='';
+  ingest(id,obj);
+  if(old&&maxK) for(const [k,r] of old) if(k>maxK&&!S.raw[id].has(k)) S.raw[id].set(k,r);
 }
-let busy=false; const RT={on:false,again:false,subs:{},attach:null,started:false,failAt:0};
-async function refresh(full){
-  if(S.demo) return; if(busy){ RT.again=true; return } busy=true; paintLive();
-  try{ if(full||!S.loaded||Date.now()-S.lastFull>FULL_EVERY) await loadFull(); else await loadNew();
-    S.loaded=true;S.err=null;S.updated=Date.now(); startRealtime(); }
-  catch(e){ S.err=e; console.error('Walk-in data load failed',e); }
-  busy=false; fillStores(); render();
-  if(RT.again){ RT.again=false; setTimeout(()=>refresh(false),400) }
+function mergeWindow(id,w){       // the newest N entries: anything in that key range that is missing on the server was deleted
+  const m=S.raw[id]||(S.raw[id]=new Map());
+  if(w&&typeof w==='object'){ let lo=null; for(const k in w) if(lo==null||k<lo) lo=k;
+    if(lo!=null&&Object.keys(w).length>=1) for(const k of [...m.keys()]) if(k>=lo&&!(k in w)) m.delete(k); }
+  ingest(id,w);
+}
+async function syncShowroom(id,o={}){
+  const st=S.st[id]||(S.st[id]={}); const had=!!(S.raw[id]&&S.raw[id].size);
+  st.state=had?(st.state==='ok'?'ok':'cached'):'loading'; paintStages();
+  const full=o.full||!had||!st.full||Date.now()-st.full>FULL_MAX_AGE;
+  try{
+    const metaNeeded=!RT.attach&&(!st.meta||o.meta);   // with live listeners these come from the listeners instead
+    const jobs=[full?jr(`${DB}/stores/${id}/walkins.json`,2):jr(`${DB}/stores/${id}/walkins.json?orderBy=%22%24key%22&limitToLast=${DELTA_N}`,1)];
+    if(metaNeeded) jobs.push(...['executiveList','locks','settings','leave'].map(k=>jr(`${DB}/stores/${id}/${k}.json`,1).catch(()=>undefined)));
+    const [w,r,lk,cf,lv]=await Promise.all(jobs);
+    if(full){ mergeFull(id,w); st.full=Date.now(); MET.fullLoads++ } else { mergeWindow(id,w); MET.deltaLoads++ }
+    if(metaNeeded){ st.meta=Date.now();
+      if(r!==undefined) S.roster[id]=r?[...new Set(Object.values(r).map(x=>String(x).trim()).filter(Boolean))]:[]; else if(!S.roster[id]) S.roster[id]=[];
+      if(lk!==undefined) S.locks[id]=lk&&typeof lk==='object'?lk:{}; if(cf!==undefined) S.cfg[id]=cf&&typeof cf==='object'?cf:{}; if(lv!==undefined) S.leave[id]=lv&&typeof lv==='object'?lv:{}; }
+    if(!S.roster[id]) S.roster[id]=[];
+    reconcileDeletions(id);
+    st.state='ok'; st.at=Date.now(); st.err=null; saveSoon(id);
+  }catch(e){ st.state=had?'stale':'failed'; st.err=String(e&&e.message||e); console.error('Showroom sync failed:',id,e); throw e }
+  finally{ S.stage.done++; paintStages(); renderSoon() }
+}
+/* the deletion log is the record of what − / Undo / the manager bin removed; it keeps the cache honest between full checks */
+const restFetched=new Set();
+function reconcileDeletions(id){
+  const dl=S.dels[id], m=S.raw[id]; if(!dl||!m) return;
+  let changed=false;
+  for(const k in dl){ const d=dl[k]; if(!d||typeof d!=='object') continue; const key=d.key||k;
+    if(!d.restoredAt){ if(m.has(key)&&(!d.entryTs||m.get(key).t===+d.entryTs)){ m.delete(key); changed=true } }
+    else if(!m.has(key)&&!restFetched.has(id+'/'+key)){ restFetched.add(id+'/'+key);
+      j(`${DB}/stores/${id}/walkins/${encodeURIComponent(key)}.json`).then(v=>{ if(v&&typeof v==='object'){ ingest(id,{[key]:v}); rebuild(); saveSoon(id); renderSoon() } }).catch(()=>restFetched.delete(id+'/'+key)) } }
+  if(changed) saveSoon(id);
+}
+async function storeList(){
+  if(S._ids) return S._ids;
+  let ids=[]; try{ ids=Object.keys(await jr(DB+'/stores.json?shallow=true',1)||{}) }catch(e){ console.warn('Showroom list failed, using the known list',e) }
+  return S._ids=[...new Set([...ids,...Object.keys(NAMES),...S.allStores])].sort();      // every known showroom is always included
+}
+/* ── refresh: kind = 'boot' | 'delta' | 'full' ── */
+let busy=false; const RT={on:false,again:null,subs:{},attach:null,started:false,failAt:0,offAt:0};
+async function refresh(full,kind){
+  if(S.demo) return;
+  kind=kind||(full===true&&S.loaded?'delta':full===true?'boot':'delta');
+  if(busy){ RT.again=RT.again==='full'||kind==='full'?'full':'delta'; return }
+  busy=true; const t0=performance.now(), b0=MET.bytes; paintLive();
+  try{
+    if(!S.loaded&&!S._booted){ S._booted=true; await hqGate; MET.gateAt=performance.now();
+      S.stage={k:'cache',done:0,total:0}; paintStages();
+      if(await loadCache()){ rebuild(); S.loaded=true; S.updated=Math.max(0,...Object.values(S.st).map(x=>x.at||0)); S.fromCache=true; MET.firstUseful=performance.now(); fillStores(); render() } }
+    S.stage={k:'connect',done:0,total:0}; paintStages();
+    const ids=await storeList(); S.allStores=ids;
+    await Promise.race([startRealtime(),new Promise(r=>setTimeout(r,1500))]);
+    if(!S._dutyLoaded&&!RT.attach){ S._dutyLoaded=true; loadDuty(ids).then(renderSoon) }
+    S.stage={k:'stores',done:0,total:ids.length}; paintStages();
+    const failed=[];
+    await pool(ids,CONC,id=>syncShowroom(id,{full:kind==='full'}).catch(()=>failed.push(id)));
+    S.partial=failed.filter(id=>!(S.raw[id]&&S.raw[id].size)).concat(failed.filter(id=>S.raw[id]&&S.raw[id].size));
+    if(failed.length===ids.length&&!S.loaded) throw new Error('No showroom could be loaded');
+    if(failed.length===ids.length) throw new Error('No showroom could be refreshed');
+    rebuild(); S.loaded=true; S.err=null; S.fromCache=false; S.updated=Date.now();
+    if(!MET.firstUseful) MET.firstUseful=performance.now();
+  }catch(e){ S.err=e; console.error('Walk-in data load failed',e) }
+  MET.lastRefresh=performance.now()-t0; MET.lastRefreshBytes=MET.bytes-b0;
+  busy=false; S.stage={k:'done',done:0,total:0}; fillStores(); render(); paintStages();
+  if(!MET.interactive&&S.loaded) requestAnimationFrame(()=>{ MET.interactive=performance.now() });
+  if(RT.again){ const k=RT.again; RT.again=null; setTimeout(()=>refresh(false,k),400) }
+}
+let rsT=0; function renderSoon(){ if(rsT) return; rsT=setTimeout(()=>{ rsT=0; if(!S.loaded&&Object.values(S.st).some(x=>x.state==='ok')){ rebuild(); S.loaded=true; MET.firstUseful=MET.firstUseful||performance.now(); fillStores(); requestAnimationFrame(()=>requestAnimationFrame(()=>{ MET.interactive=MET.interactive||performance.now() })) } else rebuild(); if(S.loaded) render() },S.loaded?400:120) }
+/* integrity check: any showroom whose last complete download is older than 24 h is re-downloaded in the background, two at a time */
+async function dueFullChecks(){
+  if(S.demo||busy||document.hidden) return; const due=S.allStores.filter(id=>{const s=S.st[id];return s&&s.state!=='loading'&&(!s.full||Date.now()-s.full>FULL_MAX_AGE)}); if(!due.length) return;
+  await pool(due,2,id=>syncShowroom(id,{full:true}).catch(()=>{})); rebuild(); S.updated=Date.now(); render();
+}
+function paintStages(){
+  const el=$('#loading'); if(!el) return;
+  if(S.loaded&&!busy){ el.hidden=true; return }
+  const st=S.stage, n=S.allStores.length||Object.keys(NAMES).length, ok=Object.values(S.st).filter(x=>x.state==='ok').length, bad=Object.values(S.st).filter(x=>x.state==='failed'||x.state==='stale').length;
+  const steps=[['gate','Signed in'],['cache','Saved data on this device'],['connect','Connecting to the live database'],['stores',st.k==='stores'?`Showrooms ${ok}/${n} up to date${bad?` · ${bad} retrying`:''}`:'Showroom entries'],['done','Dashboard ready']];
+  const ix=steps.findIndex(s=>s[0]===st.k);
+  el.innerHTML=`<div class="ld-card"><div class="ld-brand"><span class="ld-logo"></span><div><b>RAK Retail</b><small>Head Office · UAE network</small></div></div>
+    <ol class="ld-steps">${steps.map((s,i)=>`<li class="${i<ix?'done':i===ix?'now':''}"><i></i>${esc(s[1])}</li>`).join('')}</ol>
+    ${st.k==='stores'?`<div class="ld-bar"><i style="width:${n?Math.round(ok/n*100):0}%"></i></div>`:''}
+    <div class="ld-stores">${S.allStores.map(id=>{const s=(S.st[id]||{}).state||'wait';return `<span class="ld-s s-${s}" title="${esc(sname(id))}: ${esc(s)}">${esc(sname(id).replace(' Showroom',''))}</span>`}).join('')}</div></div>`;
+  if(!S.loaded) el.hidden=false;
 }
 
 /* demo data: only used when the live database cannot be reached and the viewer asks for a preview */
@@ -3401,15 +3583,16 @@ function renderWdIndex(c){
 
 /* ───────── render ───────── */
 let CTX=null;
-function render(){
+function render(){ const t0=performance.now(); try{ render0() }finally{ MET.renderMs=performance.now()-t0; MET.renderTab=S.tab } }
+function render0(){
   tip.className='';tip._el=null;
   const ok=S.loaded; $('#loading').hidden=ok||!!S.err; $('#app').hidden=$('#hero').hidden=$('#hpanels').hidden=$('#ticker').hidden=!ok;
   paintLive();
   $('#banner').innerHTML=S.err?`<div class="banner err"><span><b>Couldn't reach the live walk-in database.</b> ${ok?'Showing the last data that loaded.':'Check the internet connection, then try again.'}</span><button class="btn pri" type="button" id="bRetry">Try again</button>${ok?'':'<button class="btn" type="button" id="bDemo">Preview the layout with sample data</button>'}</div>`
     :S.demo?`<div class="banner demo"><span><b>Sample data.</b> These numbers are invented to preview the layout. They are not your showrooms' figures.</span><button class="btn pri" type="button" id="bRetry">Load live data</button></div>`
-    :(S.partial&&S.partial.length)?`<div class="banner demo"><span><b>${S.partial.length} showroom${S.partial.length===1?'':'s'} could not be loaded just now:</b> ${S.partial.map(id=>esc(sname(id))).join(', ')}. Their figures may be missing or out of date. Retrying automatically.</span><button class="btn pri" type="button" id="bRetry">Try again</button></div>`:'';
+    :issueBanner()?issueBanner():(false&&S.partial&&S.partial.length)?`<div class="banner demo"><span><b>${S.partial.length} showroom${S.partial.length===1?'':'s'} could not be loaded just now:</b> ${S.partial.map(id=>esc(sname(id))).join(', ')}. Their figures may be missing or out of date. Retrying automatically.</span><button class="btn pri" type="button" id="bRetry">Try again</button></div>`:'';
   if(!ok) return;
-  if(!S.stores.length){ $('#app').hidden=true; renderStoreSel(); $('#banner').innerHTML='<div class="banner demo"><span><b>No showroom selected.</b> Tick at least one showroom to see the dashboard.</span><button class="btn pri" type="button" id="bAllSel">Select all showrooms</button></div>'; return }
+  if(!S.sel.length){ $('#app').hidden=true; renderStoreSel(); $('#banner').innerHTML='<div class="banner demo"><span><b>No showroom selected.</b> Tick at least one showroom to see the dashboard.</span><button class="btn pri" type="button" id="bAllSel">Select all showrooms</button></div>'; return }
   const c=CTX=context();
   document.querySelectorAll('#presets .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===S.preset));
   $('#dA').value=iso(c.a); $('#dB').value=iso(c.b); renderStoreSel(); $('#selCmp').value=S.cmpMode; $('#cmpCustom').hidden=S.cmpMode!=='custom';
@@ -3432,11 +3615,12 @@ function render(){
   else if(T==='team'){ const ex=execStats(c); renderExecTable(c,ex); renderExecScatter(c,ex); }
   else if(T==='timing'){ renderWhen(c); renderDayparts(c); renderWdIndex(c); renderRidge(c); }
   else if(T==='compare'){ renderCompare(c); }
-  else if(T==='health'){ renderOpsMonitor(c); renderDeletions(c); }
+  else if(T==='health'){ renderOpsMonitor(c); renderDeletions(c); renderPerf(); }
+  else if(T==='reports'){ renderReports(c); }
   FIRST=false; relabelDom(); ncRender();
 }
 /* ───────── tabs ───────── */
-const TABS=['overview','showrooms','team','timing','compare','health'];
+const TABS=['overview','showrooms','team','timing','compare','health','reports'];
 S.tab='overview';
 try{ const h=location.hash.slice(1), t=localStorage.getItem('rakTab'); S.tab=TABS.includes(h)?h:TABS.includes(t)?t:'overview' }catch(_){}
 function showTab(){
@@ -3737,7 +3921,7 @@ function exportXlsx(){
   XP.save(XP.book([summary,showrooms,execs,daily,hourly,monthly,raw,deleted]),`rak-walkins_${iso(c.a)}_${iso(c.b)}${c.isAll?'':'_'+S.store}.xlsx`);
 }
 
-function exportCsv(){ const c=CTX; if(!c)return; const q=v=>/[",\n]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':v;
+function exportCsv(){ const c=CTX; if(!c)return; const q=v=>{ let x=v==null?'':String(v); if(/^[=+\-@\t]/.test(x)&&isNaN(+x)) x="'"+x; return /[",\r\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x };
   save(new Blob(['﻿'+[['Date','Time','Weekday','Showroom','Executive','Type','Count'],...rawRows(c)].map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}),`rak-walkins_${iso(c.a)}_${iso(c.b)}.csv`); }
 
 /* ───────── events ───────── */
@@ -3754,15 +3938,15 @@ $('#execMore').addEventListener('click',()=>{S.execAll=!S.execAll;if(CTX)renderE
 $('#chans').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(!b||b.dataset.ch===S.ch)return;S.ch=b.dataset.ch;try{localStorage.setItem('rakCh',S.ch)}catch(_){}S.execAll=false;render()});
 /* anything re-drawn on its own (search, show more, insights) gets relabelled for the channel too */
 new MutationObserver(()=>{ if(relabelDom._q)return; relabelDom._q=requestAnimationFrame(()=>{relabelDom._q=0;relabelDom()}) }).observe(document.body,{childList:true,subtree:true});
-$('#btnRefresh').addEventListener('click',()=>{ if(S.demo)return; refresh(true) });
-$('#xXlsx').addEventListener('click',exportXlsx); $('#xCsv').addEventListener('click',exportCsv); $('#xPrint').addEventListener('click',()=>window.print());
+$('#btnRefresh').addEventListener('click',()=>{ if(S.demo)return; refresh(false,'delta') });
+$('#xXlsx').addEventListener('click',()=>runExport('xlsx')); $('#xCsv').addEventListener('click',()=>runExport('csv')); $('#xPrint').addEventListener('click',()=>window.print());
 document.addEventListener('click',e=>{
   const cd=e.target.closest('[data-day]'); if(cd){S.preset='custom';S.a=S.b=+cd.dataset.day;render();return}
   const so=e.target.closest('[data-sort]'); if(so){const [id,k]=so.dataset.sort.split('|'),st=S.sort[id]; if(st.k===k)st.dir=-st.dir; else{st.k=k;st.dir=(k==='name'||k==='e'||k==='s')?1:-1} render(); return}
   const hs=e.target.closest('[data-hs]'); if(hs){S.hmScale=hs.dataset.hs;document.querySelectorAll('[data-hs]').forEach(b=>b.setAttribute('aria-pressed',b===hs));render();return}
   const il=e.target.closest('[data-idle]'); if(il){S.idleOpen=!S.idleOpen;if(CTX)renderInsights(CTX);const nb=document.querySelector('[data-idle]');if(nb)nb.focus();return}
   const sr=e.target.closest('[data-store]'); if(sr){setOnly(sr.dataset.store);S.execAll=false;render();window.scrollTo({top:0,behavior:'smooth'});return}
-  if(e.target.id==='bRetry'){S.demo=false;$('#loading').hidden=false;refresh(true);return}
+  if(e.target.id==='bRetry'){ if(S.demo){S.demo=false;S.loaded=false;S._booted=false;S.raw={};S.st={}} refresh(false,S.loaded?'delta':'boot');return}
   if(e.target.id==='bDemo'){useDemo();return}
 });
 const tip=$('#tip');
@@ -3796,19 +3980,20 @@ apBox.addEventListener('click',e=>{ e.stopPropagation(); const p=e.target.closes
 document.addEventListener('click',()=>{ if(!apBox.hidden) apShow(false) });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!apBox.hidden){apShow(false);apBtn.focus()} });
 let rz,lastW=innerWidth;window.addEventListener('resize',()=>{if(innerWidth===lastW)return;lastW=innerWidth;clearTimeout(rz);rz=setTimeout(()=>{if(S.loaded)render()},160)});   // phones fire resize while scrolling; only a width change needs a redraw
-setInterval(()=>{ if(!document.hidden&&(!RT.on||Date.now()-S.updated>SAFETY)) refresh(false) },POLL);   // listeners do the work while connected
+setInterval(()=>{ if(!document.hidden&&!S.demo&&S.loaded&&!RT.attach) refresh(false,'delta') },POLL);   // timed refresh only when live listeners can't run
+setInterval(()=>{ dueFullChecks() },30*60e3);                       // daily integrity check per showroom, in the background
 setInterval(tick,20e3);
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&Date.now()-S.updated>POLL) refresh(false) });
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&!RT.attach&&Date.now()-S.updated>POLL) refresh(false,'delta') });
 /* ───────── showroom multi-select ───────── */
-function syncStore(){ const v=S.stores; S.store=(S.allStores.length>1&&v.length===1)?v[0]:'all' }
+function syncStore(){ const v=S.sel; S.store=(S.allStores.length>1&&v.length===1)?v[0]:'all' }
 function setOnly(id){ if(id==='all'||!S.allStores.includes(id)) S.hidden.clear(); else S.hidden=new Set(S.allStores.filter(x=>x!==id)); syncStore() }
-function selName(cap){ const n=S.stores.length,t=S.allStores.length;
+function selName(cap){ const n=S.sel.length,t=S.allStores.length;
   if(S.store!=='all') return sname(S.store);
   if(!S.hidden.size) return cap?'All showrooms':'all showrooms';
   return n+' of '+t+' showrooms' }
 function renderStoreSel(){
-  const n=S.stores.length,t=S.allStores.length, lbl=$('#storeLbl'), cnt=$('#storeCnt'); if(!lbl) return;
-  lbl.textContent=!t?'Showrooms':n===t?'All showrooms':n===0?'None selected':n===1?sname(S.stores[0]):n+' of '+t+' showrooms';
+  const n=S.sel.length,t=S.allStores.length, lbl=$('#storeLbl'), cnt=$('#storeCnt'); if(!lbl) return;
+  lbl.textContent=!t?'Showrooms':n===t?'All showrooms':n===0?'None selected':n===1?sname(S.sel[0]):n+' of '+t+' showrooms';
   cnt.hidden=n===t; cnt.textContent=n+' / '+t;
   document.querySelectorAll('#storeList input').forEach(i=>{ i.checked=!S.hidden.has(i.value) }) }
 function selChanged(){ syncStore(); S.execAll=false; render() }
@@ -3828,25 +4013,17 @@ $('#moreDates').addEventListener('toggle',()=>{ if($('#moreDates').open) $('#sto
 function paintLive(){
   const dot=$('#dot'), txt=$('#liveTxt'); if(!dot) return;
   const ok=S.loaded; let cls='dot', t;
+  const loading=S.allStores.filter(id=>!S.raw[id]&&(!S.st[id]||S.st[id].state==='loading')).length;
   if(S.demo) t='Sample data';
   else if(!navigator.onLine||S.sync==='offline'){ cls+=' off'; t='Offline · showing data from '+(S.updated?ago(S.updated):'earlier') }
   else if(S.err){ cls+=' err'; t=ok?'Connection error · last update '+ago(S.updated):'Not connected' }
-  else if(!ok||busy){ cls+=' sync'; t=ok?'Syncing…':'Connecting…' }
+  else if(S.fromCache&&busy){ cls+=' sync'; t='Saved data · updating…' }
+  else if(!ok||busy){ cls+=' sync'; t=ok?(loading?`Loading ${loading} showroom${loading===1?'':'s'}…`:'Syncing…'):'Connecting…' }
   else { cls+=' on'; t=(RT.on?'Live':'Connected')+' · updated '+ago(S.updated) }
   dot.className=cls; if(txt.textContent!==t) txt.textContent=t }
-window.addEventListener('offline',()=>{ S.sync='offline'; paintLive() });
-window.addEventListener('online',()=>{ S.sync=''; paintLive(); refresh(false) });
-const pend=new Set(); let pokeT=0;
-function poke(id){ if(id)pend.add(id); clearTimeout(pokeT); pokeT=setTimeout(flush,600) }
-async function flush(){
-  if(busy){ pokeT=setTimeout(flush,800); return }
-  if(!pend.size||S.demo) return; const ids=[...pend]; pend.clear(); busy=true; paintLive();
-  try{ await Promise.all(ids.map(async id=>{
-      const q=S.raw[id]&&S.raw[id].size?'?orderBy=%22%24key%22&limitToLast=400':'';
-      ingest(id,await jr(`${DB}/stores/${id}/walkins.json${q}`,1)) }));
-    rebuild(); S.err=null; S.updated=Date.now() }
-  catch(e){ console.error('Live update failed',e); S.err=e }
-  busy=false; render() }
+window.addEventListener('offline',()=>{ S.sync='offline'; RT.offAt=RT.offAt||Date.now(); paintLive() });
+window.addEventListener('online',()=>{ S.sync=''; paintLive(); if(!RT.on||Date.now()-(RT.offAt||Date.now())>10*60e3) refresh(false,'delta'); RT.offAt=0 });
+/* live listeners — one per path that the dashboard actually uses; the change itself is applied, nothing is re-downloaded */
 async function startRealtime(){
   if(S.demo||RT.started){ if(RT.attach) S.allStores.forEach(RT.attach); return }
   if(Date.now()-RT.failAt<60e3) return; RT.started=true;
@@ -3856,16 +4033,23 @@ async function startRealtime(){
     const [{getApp},{getDatabase,ref,query,limitToLast,onValue,orderByKey,startAt}]=await Promise.all([import(FB+'firebase-app.js'),import(FB+'firebase-database.js')]);
     const db=getDatabase(getApp('dash'),DB);
     onValue(ref(db,'.info/connected'),snap=>{ const up=!!snap.val();
-      if(up){ const back=S.sync==='offline'; S.sync=''; RT.on=true; if(back) refresh(false) }      // reconnected: catch up on anything missed
-      else { RT.on=false; if(S.loaded) S.sync='offline' }
+      if(up){ const gone=RT.offAt?Date.now()-RT.offAt:0; S.sync=''; RT.on=true; RT.offAt=0;
+        if(gone>10*60e3) refresh(false,'delta') }                       // long gap: the 25-entry live window may not cover it
+      else { RT.on=false; RT.offAt=RT.offAt||Date.now(); if(S.loaded) S.sync='offline' }
       paintLive() });
     const later=()=>{ _rep.t=0; clearTimeout(RT.dT); RT.dT=setTimeout(()=>{ if(S.loaded) render() },600) };
-    RT.attach=id=>{ if(RT.subs[id]) return; let first=true;
-      onValue(query(ref(db,'stores/'+id+'/duty'),orderByKey(),startAt(dutyFrom())),s=>{ S.duty[id]=s.val()||{}; later() },()=>{});
-      onValue(ref(db,'stores/'+id+'/locks'),s=>{ S.locks[id]=s.val()||{}; later() },()=>{});
-      onValue(ref(db,'stores/'+id+'/leave'),s=>{ S.leave[id]=s.val()||{}; later() },()=>{});
-      onValue(ref(db,'stores/'+id+'/settings'),s=>{ S.cfg[id]=s.val()||{}; later() },()=>{});
-      RT.subs[id]=onValue(query(ref(db,'stores/'+id+'/walkins'),limitToLast(25)),()=>{ if(first){first=false;return} poke(id) },
+    const sz=v=>{ try{ return v==null?0:JSON.stringify(v).length }catch(_){ return 0 } };
+    RT.attach=id=>{ if(RT.subs[id]) return; RT.subs[id]=true;
+      const P=p=>ref(db,'stores/'+id+'/'+p), on=(q,fn)=>onValue(q,s=>{ const v=s.val(); MET.liveEvents++; MET.bytes+=sz(v); fn(v) },()=>{});
+      on(query(P('duty'),orderByKey(),startAt(dutyFrom())),v=>{ S.duty[id]=v||{}; later() });
+      on(P('locks'),v=>{ S.locks[id]=v||{}; later() });
+      on(P('leave'),v=>{ S.leave[id]=v||{}; later() });
+      on(P('settings'),v=>{ S.cfg[id]=v||{}; later() });
+      on(P('executiveList'),v=>{ S.roster[id]=v?[...new Set(Object.values(v).map(x=>String(x).trim()).filter(Boolean))]:[]; saveSoon(id); later() });
+      on(P('deletions'),v=>{ S.dels[id]=v&&typeof v==='object'?v:{}; reconcileDeletions(id); rebuild(); later() });
+      onValue(query(P('walkins'),limitToLast(25)),s=>{ const v=s.val(); MET.liveEvents++; MET.bytes+=sz(v);
+          if(!S.raw[id]) return;                                       // the first complete download for this showroom is still on its way
+          mergeWindow(id,v); rebuild(); S.updated=Date.now(); saveSoon(id); later() },
         e=>{ console.warn('Live listener refused for',id,e&&e.message); RT.on=false; paintLive() }) };
     S.allStores.forEach(RT.attach);
   }catch(e){ console.warn('Real-time listeners unavailable; falling back to timed refresh',e); RT.started=false; RT.on=false; RT.failAt=Date.now() }
@@ -4128,7 +4312,7 @@ $('#msgForm').addEventListener('submit',mSend);
 $('#mList').addEventListener('click',e=>{ const s=e.target.closest('[data-stop]'), d=e.target.closest('[data-del]');
   if(s) mAct(s.dataset.stop,false); else if(d) mAct(d.dataset.del,true) });
 mLoad().catch(()=>{});                                               // fills the live-count badge on the button
-setInterval(()=>{ if(!document.hidden) mLoad().catch(()=>{}) },2*60e3);
+setInterval(()=>{ if(!document.hidden&&(S.tab==='health'||($('#msgDlg')&&$('#msgDlg').open))) mLoad().catch(()=>{}) },2*60e3);
 /* ───────── v3 · alerts (system notifications, like an email alert) ───────── */
 const APP_ICON=new URL('retail-icon-192.png',location.href).href;
 const notifSupported=()=>'Notification' in window, notifOK=()=>notifSupported()&&Notification.permission==='granted';
@@ -4980,7 +5164,7 @@ async function doReset(){
 function logout(){
   if(!confirm('Log out of this device?')) return;
   try{ localStorage.removeItem(LS_U); localStorage.removeItem(LS_H); }catch(_){}
-  location.reload();
+  clearCache().finally(()=>location.reload());
 }
 
 /* wiring */
@@ -5061,6 +5245,85 @@ el('hqMOut').onclick=()=>{ menu.hidden=true; logout(); };
   setInterval(()=>{try{draw()}catch(e){}},2000); setTimeout(()=>{try{draw()}catch(e){}},600);
 })();
 
+</script>
+<script id="rak2027-js">
+/* ───────── RAK Retail 2027 · Reports, data states, system performance ───────── */
+function storeIssues(){
+  const out={loading:[],failed:[],stale:[]};
+  for(const id of S.allStores){ const st=S.st[id]||{}, has=S.raw[id]!==undefined;
+    if(!has&&(st.state==='failed')) out.failed.push(id); else if(!has) out.loading.push(id); else if(st.state==='stale') out.stale.push(id); }
+  return out;
+}
+function issueBanner(){
+  if(S.demo||S.err||!S.loaded) return '';
+  const I=storeIssues(), nm=a=>a.map(id=>esc(sname(id))).join(', '), parts=[];
+  if(I.loading.length&&busy) parts.push(`<b>Still loading ${I.loading.length} showroom${I.loading.length===1?'':'s'}:</b> ${nm(I.loading)}. They are left out of every total until they arrive — figures update automatically.`);
+  if(I.failed.length) parts.push(`<b>${I.failed.length} showroom${I.failed.length===1?'':'s'} unavailable:</b> ${nm(I.failed)}. Not included in totals or rankings (never counted as zero).`);
+  if(I.stale.length) parts.push(`<b>Showing saved figures for</b> ${nm(I.stale)} — the latest update failed; last good update ${esc(ago(Math.min(...I.stale.map(id=>(S.st[id]||{}).at||Date.now()))))}.`);
+  if(!parts.length) return '';
+  return `<div class="banner ${I.failed.length||I.stale.length?'demo':'info'}"><span>${parts.join('<br>')}</span>${I.failed.length||I.stale.length?'<button class="btn pri" type="button" id="bRetry">Try again</button>':''}</div>`;
+}
+/* ── Reports ── */
+const REP={busy:false,msg:'',cls:''};
+function renderReports(c){
+  const el=$('#repPreview'); if(!el) return;
+  const dl=delRows().filter(x=>{const d=dn(x.at);return d>=c.a&&d<=c.b&&(c.isAll||x.id===S.store)}).length;
+  const ids=c.isAll?S.stores:[S.store], I=storeIssues();
+  $('#repSub').textContent='Built from the data already on this device — opening this page downloads nothing';
+  el.innerHTML=`<div class="rep-grid">
+      <div class="rep-k"><span>Period</span><b>${esc(fRange(c.a,c.b))}</b></div>
+      <div class="rep-k"><span>Compared with</span><b>${c.cr?esc(fRange(c.cr.a,c.cr.b)):'No comparison'}</b></div>
+      <div class="rep-k"><span>Showrooms</span><b>${esc(selName(true))} (${ids.length})</b></div>
+      <div class="rep-k"><span>Channel</span><b data-keep>${esc(CH_LABEL[S.ch])}</b></div>
+      <div class="rep-k"><span>Entries in period</span><b>${fmt(c.cur.n)} rows · ${fmt(c.cur.total)} total</b></div>
+      <div class="rep-k"><span data-keep>Walk-ins · phone</span><b data-keep>${fmt(P0(c.spl.t.walkin))} · ${fmt(P0(c.spl.t.phone))}</b></div></div>
+    <p class="sub" style="margin:0 0 6px"><b>Excel workbook</b> — sheets: Summary &amp; highlights · Showrooms · Executives · Daily · Hours &amp; weekdays · Month by month · Raw entries${dl?` · Deleted (${fmt(dl)})`:''}</p>
+    <p class="sub" style="margin:0 0 6px"><b>CSV</b> — one row per entry in the period (date, time, weekday, showroom, executive, type, count), UTF-8.</p>
+    ${I.failed.length?`<p class="sub" style="color:var(--down);margin:6px 0 0">Not in this report (unavailable right now): ${I.failed.map(id=>esc(sname(id))).join(', ')}</p>`:''}
+    ${S.demo?'<p class="sub" style="color:var(--down);margin:6px 0 0"><b>Sample data</b> — the export will be marked SAMPLE DATA.</p>':''}
+    <p class="sub" style="margin:6px 0 0">Change the period, showrooms or channel with the filters above; the report follows them exactly.</p>`;
+  const m=$('#repMsg'); if(m){ m.className='rep-msg '+REP.cls; m.textContent=REP.msg }
+}
+function runExport(kind){
+  if(REP.busy||!CTX) return; REP.busy=true; REP.cls='busy'; REP.msg=kind==='csv'?'Preparing the CSV…':'Building the Excel workbook…';
+  const m=$('#repMsg'); if(m){ m.className='rep-msg busy'; m.textContent=REP.msg }
+  ['#xXlsx','#xCsv'].forEach(s=>{const b=$(s); if(b) b.disabled=true});
+  setTimeout(()=>{ const t0=performance.now();
+    try{ kind==='csv'?exportCsv():exportXlsx(); REP.cls='ok'; REP.msg=`✓ Downloaded ${kind==='csv'?'CSV':'Excel report'} for ${fRange(CTX.a,CTX.b)} (${fmt(CTX.cur.n)} entries) in ${Math.round(performance.now()-t0)} ms.` }
+    catch(e){ console.error('Export failed',e); REP.cls='err'; REP.msg='The export could not be created. Please try again.' }
+    REP.busy=false; ['#xXlsx','#xCsv'].forEach(s=>{const b=$(s); if(b) b.disabled=false}); const m2=$('#repMsg'); if(m2){ m2.className='rep-msg '+REP.cls; m2.textContent=REP.msg } },30);
+}
+/* ── System performance (measured in this browser, this session) ── */
+const r27kb=n=>n>=1048576?(n/1048576).toFixed(2)+' MB':(n/1024).toFixed(1)+' KB';
+const r27ms=v=>v?Math.round(v)+' ms':'—';
+function renderPerf(){
+  const el=$('#perfCard'); if(!el) return;
+  const nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0], res=performance.getEntriesByType?performance.getEntriesByType('resource'):[];
+  const page=nav?(nav.transferSize||nav.encodedBodySize||0):0, libs=res.filter(r=>/gstatic|jsdelivr|fonts/.test(r.name)).reduce((s,r)=>s+(r.transferSize||0),0);
+  const sts=Object.values(S.st), cnt=k=>sts.filter(x=>x.state===k).length, recs=S.recs.length;
+  const rel=v=>v&&MET.gateAt?r27ms(v-MET.gateAt):'—';
+  el.innerHTML=`<div class="perf-g">
+    <div><span>Page payload (this load)</span><b>${page?r27kb(page):'cached'}</b></div>
+    <div><span>Libraries / fonts</span><b>${r27kb(libs)}</b></div>
+    <div><span>Database requests</span><b>${fmt(MET.req)}</b></div>
+    <div><span>Data downloaded</span><b>${r27kb(MET.bytes)}</b></div>
+    <div><span>Saved data shown after sign-in</span><b>${rel(MET.cacheAt)}</b></div>
+    <div><span>First useful figures after sign-in</span><b>${rel(MET.firstUseful)}</b></div>
+    <div><span>Interactive after sign-in</span><b>${rel(MET.interactive)}</b></div>
+    <div><span>Last refresh</span><b>${r27ms(MET.lastRefresh)} · ${r27kb(MET.lastRefreshBytes)}</b></div>
+    <div><span>Last screen render (${esc(MET.renderTab||'')})</span><b>${r27ms(MET.renderMs)}</b></div>
+    <div><span>Complete downloads · quick updates</span><b>${MET.fullLoads} · ${MET.deltaLoads}</b></div>
+    <div><span>Live updates received</span><b>${fmt(MET.liveEvents)}</b></div>
+    <div><span>Entries held on this device</span><b>${fmt(recs)}</b></div>
+    <div><span>Showrooms up to date</span><b>${cnt('ok')} / ${S.allStores.length}${cnt('failed')+cnt('stale')?` · ${cnt('failed')+cnt('stale')} with problems`:''}</b></div>
+    <div><span>Live connection</span><b>${RT.on?'Connected':RT.attach?'Reconnecting':'Timed refresh'}</b></div></div>
+    <div class="perf-act"><button class="btn" type="button" id="pfFull">Full re-check of all showrooms</button><button class="btn" type="button" id="pfClear">Clear saved data on this device</button></div>
+    <p class="note" style="margin:10px 0 0">A complete download of each showroom runs once a day in the background to confirm the saved copy; in between, only new entries and changes are received.</p>`;
+}
+document.addEventListener('click',e=>{
+  if(e.target.id==='pfFull'){ refresh(false,'full'); e.target.textContent='Re-checking…'; e.target.disabled=true }
+  if(e.target.id==='pfClear'){ if(!confirm('Remove the saved copy of showroom data from this device? The next load will download everything again.')) return; clearCache().then(()=>{ e.target.textContent='Saved data cleared'; e.target.disabled=true }) }
+});
 </script>
 </body>
 </html>
