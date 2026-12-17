@@ -1900,6 +1900,126 @@ body:not(.first) .eok>.eo,body:not(.first) .ops-k>.ok-t,body:not(.first) .net-gr
 #hqLock .hq-note{background:rgba(201,169,110,.10);border:1px solid rgba(201,169,110,.25);color:#F3ECDD}
 #hqLock label{color:rgba(243,236,221,.6)}
 @media (min-width:900px) and (hover:hover){ </style>
+<style id="motion-2027">
+/* =====================================================================
+   RAK RETAIL 2027 · Head Office — same theme as the showroom pages
+   · violet woven into the navy (header, live hero, Bravo strip, tabs, chips)
+   · sliding tab / chip indicators, ripples, tilt, scroll reveal, number pops
+   ===================================================================== */
+:root[data-palette="maison"]{
+  --violet:#6A4FB0; --violet-2:#8E73D6;
+  --navy-grad:linear-gradient(150deg,#22406B,#1E2556 50%,#160F38);
+  --navy-violet:linear-gradient(135deg,#1A2E4F 0%,#2A2563 60%,#3A2A78 100%);
+  --gl-edge:linear-gradient(135deg,rgba(255,255,255,.98),rgba(255,255,255,.35) 38%,rgba(201,169,110,.38) 70%,rgba(142,115,214,.36));
+}
+:root[data-palette="maison"][data-theme="dark"]{
+  --gl-edge:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.03) 40%,rgba(212,180,124,.28) 75%,rgba(142,115,214,.30));
+}
+/* living background with a violet glow */
+:root[data-palette="maison"] body::before{background:
+    radial-gradient(38vmax 30vmax at 82% 8%,rgba(214,180,122,.38),transparent 62%),
+    radial-gradient(34vmax 30vmax at 8% 28%,rgba(45,93,138,.22),transparent 62%),
+    radial-gradient(36vmax 28vmax at 42% 66%,rgba(142,115,214,.20),transparent 64%),
+    radial-gradient(40vmax 32vmax at 70% 96%,rgba(106,79,176,.18),transparent 64%)}
+:root[data-palette="maison"][data-theme="dark"] body::before{background:
+    radial-gradient(38vmax 30vmax at 82% 8%,rgba(212,180,124,.14),transparent 62%),
+    radial-gradient(34vmax 30vmax at 8% 28%,rgba(45,93,138,.30),transparent 62%),
+    radial-gradient(36vmax 28vmax at 45% 72%,rgba(120,90,200,.22),transparent 64%)}
+/* header: midnight with a violet horizon, gold + violet sheen line */
+:root[data-palette="maison"] header.top{background:
+   radial-gradient(600px 260px at 88% -20%,rgba(214,180,122,.30),transparent 70%),
+   radial-gradient(520px 240px at 45% 160%,rgba(142,115,214,.42),transparent 70%),
+   radial-gradient(500px 240px at 10% 140%,rgba(45,93,138,.50),transparent 70%),
+   linear-gradient(160deg,#1A2F52 0%,#18204A 55%,#120E32 100%)}
+:root[data-palette="maison"] header.top::after{background:linear-gradient(90deg,transparent,rgba(142,115,214,.4) 20%,#E6CD9C 50%,rgba(142,115,214,.4) 80%,transparent);background-size:200% 100%}
+/* live hero */
+:root[data-palette="maison"] .livebox{background:
+   radial-gradient(560px 320px at 92% -10%,rgba(214,180,122,.30),transparent 70%),
+   radial-gradient(620px 360px at -5% 120%,rgba(45,93,138,.55),transparent 70%),
+   radial-gradient(560px 300px at 60% 135%,rgba(142,115,214,.40),transparent 70%),
+   linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/44px 44px,
+   linear-gradient(160deg,#172B4C,#171A44 55%,#0E0A26)!important}
+:root[data-palette="maison"] .hpanels>*{transition:transform .35s var(--ease-o),border-color .35s}
+@media (hover:hover){:root[data-palette="maison"] .hpanels>*:hover{transform:translateY(-3px);border-color:rgba(170,145,240,.35)!important}}
+:root .livebox>.mo-dust,:root[data-palette] .livebox>.mo-dust{position:absolute;bottom:-8px;z-index:0;width:4px;height:4px;border-radius:50%;pointer-events:none;background:rgba(230,205,156,.7);box-shadow:0 0 8px rgba(230,205,156,.9);opacity:0;
+  animation:moDust var(--d,11s) linear var(--dl,0s) infinite}
+.livebox .mo-dust:nth-of-type(3n){background:rgba(190,170,245,.8);box-shadow:0 0 8px rgba(160,135,235,.9)}
+@keyframes moDust{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.85}100%{transform:translate3d(var(--dx,20px),-520px,0);opacity:0}}
+#hToday{display:inline-block}
+/* Bravo strip */
+#bravoStrip{background:radial-gradient(420px 200px at 92% -10%,rgba(230,205,156,.42),transparent 70%),radial-gradient(380px 220px at 8% 130%,rgba(142,115,214,.42),transparent 70%),linear-gradient(160deg,#1A2F52,#1E1B4E 55%,#0E0B24)!important}
+#bravoStrip .bvs{transition:transform .3s var(--ease-o),border-color .3s,background-color .3s}
+@media (hover:hover){#bravoStrip .bvs:hover{transform:translateY(-3px);border-color:rgba(230,205,156,.4);background:rgba(255,255,255,.11)}}
+#bravoStrip .bvs b{background:linear-gradient(90deg,#FBF6EA 0%,#F6E7C1 40%,#fff 50%,#F6E7C1 60%,#FBF6EA 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:moNameShine 5s linear infinite}
+#bravoStrip .bvs:nth-child(2n) b{animation-delay:-1.6s} #bravoStrip .bvs:nth-child(3n) b{animation-delay:-3.1s}
+#bravoStrip .bvs-h>span{display:inline-block;animation:moTrophy 6s ease-in-out infinite}
+@keyframes moNameShine{from{background-position:120% 0}to{background-position:-120% 0}}
+@keyframes moTrophy{0%,86%,100%{transform:none}90%{transform:rotate(-12deg) scale(1.12)}94%{transform:rotate(9deg) scale(1.12)}}
+/* AI score, network tiles and the section lines pick up the violet */
+:root[data-palette="maison"] .ai-score{background:radial-gradient(260px 180px at 50% 0%,rgba(214,180,122,.30),transparent 70%) padding-box,radial-gradient(240px 160px at 50% 120%,rgba(142,115,214,.38),transparent 70%) padding-box,var(--navy-grad) padding-box,var(--gl-edge) border-box!important}
+:root[data-palette="maison"] .sh::after{background:linear-gradient(90deg,rgba(168,133,75,.35),rgba(142,115,214,.28) 45%,transparent)}
+:root[data-palette="maison"] .eo::after{background:linear-gradient(90deg,var(--k),#8E73D6 55%,#E6CD9C)}
+:root[data-palette="maison"] .ns{background:radial-gradient(240px 120px at 100% 0%,rgba(214,180,122,.26),transparent 70%),radial-gradient(220px 120px at 0% 120%,rgba(142,115,214,.36),transparent 70%),var(--navy-grad)}
+
+/* ---------- sliding indicators (tabs, period chips, channel chips) ---------- */
+.mo-thumbed{position:relative;isolation:isolate}
+.mo-thumbed>button{position:relative;z-index:1;transition:color .3s var(--ease-o),transform .2s}
+.mo-thumb{position:absolute;left:0;top:0;z-index:0;width:0;height:0;border-radius:13px;pointer-events:none;opacity:0;background:var(--navy-violet);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 22px -12px rgba(76,56,160,.8);
+  transition:transform .5s cubic-bezier(.3,1.25,.4,1),width .5s cubic-bezier(.3,1.25,.4,1),height .3s,opacity .25s}
+:root[data-theme="dark"] .mo-thumb{background:linear-gradient(135deg,#2B4772,#3A2E78)}
+.chips .mo-thumb{border-radius:11px}
+:root[data-palette="maison"] .tabl.mo-thumbed .tab[aria-selected=true]{background:transparent!important;box-shadow:none!important}
+:root[data-palette="maison"] .mo-thumbed>.chip[aria-pressed=true]{background:transparent!important;box-shadow:none!important}
+:root[data-theme="dark"][data-palette="maison"] .mo-thumbed>.chip[aria-pressed=true]{color:#F6EFE0!important}
+.tabl .mo-thumb::after{content:"";position:absolute;left:50%;bottom:6px;width:22px;height:2px;margin-left:-11px;border-radius:2px;background:var(--gold-grad);box-shadow:0 0 10px rgba(230,205,156,.9)}
+.tabl.mo-thumbed .tab[aria-selected=true]::after{display:none}
+
+/* ---------- ripples, tilt, pops ---------- */
+.mo-rpl{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:0}
+.mo-rpl i{position:absolute;border-radius:50%;background:currentColor;opacity:.2;transform:scale(0);animation:moRipple .6s ease-out forwards}
+@keyframes moRipple{to{transform:scale(1);opacity:0}}
+.mo-tilt{transition:transform .14s linear,box-shadow .35s var(--ease-o)!important}
+:root[data-palette="maison"] .mo-tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px)!important;box-shadow:inset 0 1px 0 var(--gl-hi),var(--lift-hi)!important}
+.mo-pop{animation:moPop .7s cubic-bezier(.2,1.6,.4,1)!important}
+@keyframes moPop{30%{transform:scale(1.22)}60%{transform:scale(.97)}}
+#eoKpis .ev{transform-origin:left center}
+
+/* ---------- scroll reveal for sections below the fold ---------- */
+.pane>section.mo-rvd{animation:none!important}
+.mo-rv{opacity:0;transform:translateY(26px)}
+.mo-rv.mo-rv-in{opacity:1;transform:none;transition:opacity .7s var(--ease-o) var(--rvd,0ms),transform .9s var(--ease-o) var(--rvd,0ms)}
+.mo-rv-in .net-grid>*,.mo-rv-in .gcards>*,.mo-rv-in .gp>*,.mo-rv-in .ops-k>*,.mo-rv-in .recs>*,.mo-rv-in .grid>.card{animation:moTile .65s var(--ease-o) both}
+.mo-rv-in :is(.net-grid,.gcards,.gp,.ops-k,.recs,.grid)>:nth-child(2){animation-delay:.06s}
+.mo-rv-in :is(.net-grid,.gcards,.gp,.ops-k,.recs,.grid)>:nth-child(3){animation-delay:.12s}
+.mo-rv-in :is(.net-grid,.gcards,.gp,.ops-k,.recs,.grid)>:nth-child(4){animation-delay:.18s}
+.mo-rv-in :is(.net-grid,.gcards,.gp,.ops-k,.recs,.grid)>:nth-child(n+5){animation-delay:.24s}
+@keyframes moTile{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.mo-rv-in svg path,.mo-rv-in svg polyline{animation:moFade .9s ease .2s both}
+@keyframes moFade{from{opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  .mo-rv{opacity:1!important;transform:none!important}
+  .livebox .mo-dust,.mo-rpl{display:none!important}
+}
+@media print{.mo-rv{opacity:1!important;transform:none!important}.livebox .mo-dust{display:none}}
+</style>
+<style>
+/* maison · in-app notification banners in navy & gold (replaces leftover teal) */
+:root[data-palette="maison"]{--ab-bg:rgba(255,255,255,.92);--ab-line:rgba(17,24,39,.08);--ab-ink:#111827;--ab-mute:#6B7183;--ab-sh:0 18px 44px -18px rgba(14,26,46,.40),0 2px 6px -2px rgba(14,26,46,.10)}
+:root[data-palette="maison"] .nct.ab{--ab-tone:#16263F;--ab-tone2:#2D5D8A}
+:root[data-palette="maison"][data-theme="dark"]{--ab-bg:rgba(15,23,38,.92);--ab-line:rgba(231,214,178,.10);--ab-ink:#EEE8DC;--ab-mute:#8C93A5;--ab-sh:0 18px 44px -16px rgba(0,0,0,.75)}
+:root[data-palette="maison"][data-theme="dark"] .nct.ab{--ab-tone:#A8854B;--ab-tone2:#D4B47C}
+@media (prefers-color-scheme:dark){
+  :root[data-palette="maison"]:not([data-theme="light"]){--ab-bg:rgba(15,23,38,.92);--ab-line:rgba(231,214,178,.10);--ab-ink:#EEE8DC;--ab-mute:#8C93A5;--ab-sh:0 18px 44px -16px rgba(0,0,0,.75)}
+  :root[data-palette="maison"]:not([data-theme="light"]) .nct.ab{--ab-tone:#A8854B;--ab-tone2:#D4B47C}
+}
+/* urgent: app's own red, in every mode */
+:root[data-palette="maison"] .nct.ab.u,
+:root[data-palette="maison"][data-theme="dark"] .nct.ab.u{--ab-tone:#B83A34;--ab-tone2:#EE6F68;box-shadow:0 0 0 1.5px rgba(184,58,52,.35),var(--ab-sh)!important}
+@media (prefers-color-scheme:dark){:root[data-palette="maison"]:not([data-theme="light"]) .nct.ab.u{--ab-tone:#EE6F68;--ab-tone2:#B83A34}}
+:root[data-palette="maison"][data-theme="dark"] .nct.ab.u{--ab-tone:#EE6F68;--ab-tone2:#B83A34}
+</style>
 </head>
 <body>
 <div id="hqLock" role="dialog" aria-modal="true" aria-label="Sign in">
@@ -5412,6 +5532,124 @@ document.addEventListener('click',e=>{
   if(e.target.id==='pfFull'){ refresh(false,'full'); e.target.textContent='Re-checking…'; e.target.disabled=true }
   if(e.target.id==='pfClear'){ if(!confirm('Remove the saved copy of showroom data from this device? The next load will download everything again.')) return; clearCache().then(()=>{ e.target.textContent='Saved data cleared'; e.target.disabled=true }) }
 });
+</script>
+<script id="motion-2027-js">
+/* Head Office · motion layer — purely visual; it only wraps countUp and observes the page */
+(function () {
+    const RM = window.matchMedia("(prefers-reduced-motion: reduce)"), still = () => RM.matches;
+    const HOVER = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const raf = fn => { let q = 0; return () => { if (q) return; q = requestAnimationFrame(() => { q = 0; fn(); }); }; };
+    const num = t => { const v = parseFloat(String(t || "").replace(/[^0-9.\-]/g, "")); return isFinite(v) ? v : null; };
+    const pop = el => { if (still() || !el) return; el.classList.remove("mo-pop"); void el.offsetWidth; el.classList.add("mo-pop"); setTimeout(() => el.classList.remove("mo-pop"), 800); };
+    const ready = () => { const l = document.getElementById("hqLock"), a = document.getElementById("app"); return (!l || l.hidden) && a && !a.hidden; };
+
+    /* sliding indicators */
+    function thumb(box, activeSel) {
+        if (!box || box.querySelector(":scope > .mo-thumb")) return;
+        const t = document.createElement("span"); t.className = "mo-thumb"; t.setAttribute("aria-hidden", "true");
+        box.prepend(t); box.classList.add("mo-thumbed");
+        let first = true;
+        const place = () => {
+            if (!t.isConnected) box.prepend(t);                      // the chips are re-rendered with innerHTML
+            const a = box.querySelector(":scope > " + activeSel);
+            if (!a || !a.offsetWidth) { t.style.opacity = "0"; return; }
+            if (first || still()) t.style.transition = "none";
+            t.style.width = a.offsetWidth + "px"; t.style.height = a.offsetHeight + "px";
+            t.style.transform = `translate(${a.offsetLeft}px,${a.offsetTop}px)`; t.style.opacity = "1";
+            if (first || still()) { void t.offsetWidth; t.style.transition = ""; first = false; }
+        };
+        const later = raf(place);
+        new MutationObserver(later).observe(box, { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-selected", "aria-pressed", "hidden", "class"] });
+        if (window.ResizeObserver) new ResizeObserver(() => { first = true; later(); }).observe(box);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { first = true; later(); });
+        later();
+    }
+    thumb(document.getElementById("tabs"), ".tab[aria-selected=true]");
+    thumb(document.getElementById("presets"), ".chip[aria-pressed=true]");
+    thumb(document.getElementById("chans"), ".chip[aria-pressed=true]");
+
+    /* live hero: rising dust */
+    const box = document.getElementById("liveBox");
+    if (box && !box.querySelector(".mo-dust")) for (let i = 0; i < 10; i++) {
+        const d = document.createElement("i"); d.className = "mo-dust"; d.setAttribute("aria-hidden", "true");
+        d.style.cssText = `left:${5 + i * 9.5 + (i % 3) * 2}%;--d:${10 + (i % 4) * 2.5}s;--dl:-${(i * 1.9).toFixed(1)}s;--dx:${(i % 2 ? 1 : -1) * (14 + i * 3)}px`;
+        box.appendChild(d);
+    }
+
+    /* numbers: the hero count glides and pops on every later change (the first load already counts up) */
+    if (typeof window.countUp === "function") {
+        const _cu = window.countUp;
+        window.countUp = function (el, v) {
+            const was = el ? num(el.textContent) : null;
+            let first = false; try { first = !!FIRST; } catch (e) {}
+            const r = _cu.apply(this, arguments);
+            if (!first && el && was !== null && was !== Math.round(v) && !still()) {
+                const t0 = performance.now(), to = Math.round(v);
+                (function f(now) { const p = Math.min(1, (now - t0) / 650), e = 1 - Math.pow(1 - p, 3); el.textContent = (typeof fmt === "function" ? fmt : String)(Math.round(was + (to - was) * e)); if (p < 1) requestAnimationFrame(f); })(t0);
+                pop(el);
+            }
+            return r;
+        };
+    }
+    const kp = document.getElementById("eoKpis"), seen = new Map();
+    if (kp) new MutationObserver(raf(() => {
+        kp.querySelectorAll(".ev").forEach((el, i) => {
+            const card = el.closest(".eo"), k = (card && card.querySelector(".eh") ? card.querySelector(".eh").textContent : "") + "|" + i, v = num(el.textContent);
+            if (v === null) return;
+            if (seen.has(k) && seen.get(k) !== v && ready()) pop(el);
+            seen.set(k, v);
+        });
+    })).observe(kp, { childList: true, subtree: true });
+
+    /* ripples */
+    const RIP = ".tab,.chip,.btn,.hbtn,.freset,.seg button,.side-nav button,.nt-go,.lnk";
+    document.addEventListener("pointerdown", e => {
+        if (still() || e.button > 0) return;
+        const b = e.target.closest(RIP); if (!b || b.disabled) return;
+        if (getComputedStyle(b).position === "static") b.style.position = "relative";
+        let w = b.querySelector(":scope > .mo-rpl");
+        if (!w) { w = document.createElement("span"); w.className = "mo-rpl"; w.setAttribute("aria-hidden", "true"); b.appendChild(w); }
+        const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2, i = document.createElement("i");
+        i.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`;
+        w.appendChild(i); setTimeout(() => i.remove(), 650);
+    }, { passive: true });
+
+    /* pointer tilt on tiles (mouse only) */
+    let tilted = null;
+    const untilt = el => { el.classList.remove("mo-tilt"); el.style.removeProperty("--rx"); el.style.removeProperty("--ry"); };
+    document.addEventListener("pointermove", e => {
+        if (e.pointerType !== "mouse" || !HOVER.matches || still()) return;
+        const c = e.target.closest(".eo,.nt,.ok-t,.card.sc,.card.mini");
+        if (c !== tilted) { if (tilted) untilt(tilted); tilted = c; }
+        if (!c) return;
+        const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+        c.style.setProperty("--ry", (px * 6).toFixed(2) + "deg"); c.style.setProperty("--rx", (-py * 6).toFixed(2) + "deg"); c.classList.add("mo-tilt");
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => { if (tilted) { untilt(tilted); tilted = null; } });
+
+    /* scroll reveal: sections below the fold rise in as they arrive (above the fold keeps the tab-open animation) */
+    const io = window.IntersectionObserver && new IntersectionObserver(es => {
+        let k = 0;
+        es.forEach(e => {
+            if (!e.isIntersecting) return;
+            const el = e.target; io.unobserve(el);
+            const d = Math.min(k++, 4) * 90;
+            el.style.setProperty("--rvd", d + "ms"); el.classList.add("mo-rv-in");
+            setTimeout(() => { el.classList.remove("mo-rv", "mo-rv-in"); el.style.removeProperty("--rvd"); }, 1400 + d);
+        });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: .04 });
+    function arm(pane) {
+        if (!io || still() || !pane || pane.hidden || !ready()) return;
+        requestAnimationFrame(() => pane.querySelectorAll(":scope > section").forEach(s => {
+            if (s.hidden || s.classList.contains("mo-rv")) return;
+            const b = s.getBoundingClientRect(); if (b.top < innerHeight * .92) return;
+            s.classList.add("mo-rv", "mo-rvd"); io.observe(s);
+        }));
+    }
+    document.querySelectorAll(".pane[data-pane]").forEach(p => new MutationObserver(() => arm(p)).observe(p, { attributes: true, attributeFilter: ["hidden"] }));
+    const go = () => { if (!ready()) return false; document.querySelectorAll(".pane[data-pane]").forEach(arm); return true; };
+    const t = setInterval(() => { if (go()) clearInterval(t); }, 400);
+})();
 </script>
 </body>
 </html>
