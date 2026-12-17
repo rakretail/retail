@@ -1430,6 +1430,11 @@ tbody tr.click:hover td{background:color-mix(in srgb,var(--s1) 5%,var(--surface)
 .ops-f button{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer}
 .ops-f button[aria-pressed=true]{background:#16263F;color:#F6EFE0;border-color:transparent}
 .ops-f button i{font-style:normal;margin-left:6px;opacity:.7}
+.ops-only{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-size:12px;color:var(--muted)}
+.ops-only b{color:var(--text,inherit)}
+.ops-only button{color:inherit!important}
+#opsSec.ops-flash .card{animation:opsFlash 1.4s ease-out 1}
+@keyframes opsFlash{0%{box-shadow:0 0 0 3px rgba(201,169,110,.85)}100%{box-shadow:0 0 0 3px rgba(201,169,110,0)}}
 .dst{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:var(--tc);background:color-mix(in srgb,var(--tc) 13%,transparent)}
 .dst::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .t-ok{--tc:var(--good)} .t-warn{--tc:var(--warn)} .t-bad{--tc:var(--crit)} .t-info{--tc:#3F649E} .t-leave{--tc:#76589E} .t-mute{--tc:var(--muted)}
@@ -1806,6 +1811,18 @@ body:not(.first) .eok>.eo,body:not(.first) .ops-k>.ok-t,body:not(.first) .net-gr
 .bv-s b{display:block;font-size:13.5px} .bv-s small{font-size:11.5px;color:var(--muted)}
 .bv-sel,.bv-note{width:100%;min-width:0;padding:9px 10px;border-radius:11px;border:1px solid var(--border);background:var(--surface,#fff);color:inherit;font:inherit;font-size:13px}
 @media (max-width:860px){.bv-row{grid-template-columns:1fr 1fr}.bv-s{grid-column:1/-1}}
+.bv-btns{display:flex;gap:6px;flex-wrap:wrap}
+.bv-hx{margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}
+.bv-hbtn i{font-style:normal;margin-left:6px;opacity:.65}
+.bv-hbody{margin-top:12px}
+.bv-hf{max-height:none}
+.bv-ht{width:100%;border-collapse:collapse;font-size:13px}
+.bv-ht th,.bv-ht td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+.bv-ht td small{color:var(--muted);font-size:11.5px}
+.bv-ht tr.bv-hm td{background:linear-gradient(90deg,rgba(230,205,156,.25),transparent);font-weight:800;font-size:12.5px;border-bottom-color:rgba(201,169,110,.45)}
+.bv-ht .bv-rm{padding:5px 10px;font-size:12px}
+.rep-bv{margin:4px 0 8px}.rep-bv summary{cursor:pointer;font-size:13px;padding:6px 0}.rep-bv .tw{max-height:320px;overflow:auto}
+
 /* level cards in every grid */
 .grid>.card,.net-grid>*,.ops-k>*,.net-sum>*,.cmp-2col>*,.cmp-kpis>*,.recs>*{height:100%}
 .net-grid>.nt{display:flex;flex-direction:column} .net-grid>.nt>:last-child{margin-top:auto}
@@ -3917,8 +3934,19 @@ function exportXlsx(){
   const deleted=dl.length?{name:'Deleted',title:'Deletion log — entries removed in the period',sub,tab:'B83A34',blocks:[{cols:[{h:'Deleted on',w:12},{h:'Time',w:9},{h:'Showroom',w:22},{h:'Deleted by',w:22,align:'left'},{h:'How',w:22},{h:'Executive',w:22,align:'left'},{h:'Type',w:14},{h:'Entry logged on',w:14},{h:'Entry time',w:10},{h:'Logged by',w:20}],
     rows:dl.map(x=>[iso(dn(x.at)),fTime(x.at),sname(x.id),x.by,DEL_HOW[x.how]||x.how||'Deleted',x.e,x.ty==='phone'?'Phone inquiry':'Walk-in',x.et?iso(dn(x.et)):'',x.et?fTime(x.et):'',x.eb||'']),freeze:1,filter:1}],
     notes:['The − button deletes the latest entry instead of logging a −1. Deleted entries are not counted in any total.']}:null;
-  if(deleted) summary.blocks[0].rows=hl.map(r=>[r[0],L(r[1]),r[2]]);
-  XP.save(XP.book([summary,showrooms,execs,daily,hourly,monthly,raw,deleted]),`rak-walkins_${iso(c.a)}_${iso(c.b)}${c.isAll?'':'_'+S.store}.xlsx`);
+  // ---------- Bravo of the month · every month on record for the showrooms in this report ----------
+  let bravo=null;
+  try{ const BH=typeof window.bravoHistory==='function'?window.bravoHistory(ids):[];
+    if(BH.length){ const BC=window.bravoHistoryCounts(BH), inP=h=>{const [y,m]=h.k.split('-').map(Number),a=dn(Date.UTC(y,m-1,1)),b=dn(Date.UTC(y,m,1))-1;return b>=c.a&&a<=c.b};
+      const lastK=BH[0].k, latest=BH.filter(h=>h.k===lastK);
+      add('Bravo of the month',`${window.bravoMonthLabel(lastK)}: ${latest.map(h=>`${h.name} (${short(h.id)})`).join(', ')}`,'');
+      bravo={name:'Bravo of the month',title:'Bravo of the month — history',sub,tab:'C9A96E',blocks:[{
+        cols:[{h:'Month',w:16},{h:'Showroom',w:22,align:'left'},{h:'Bravo',w:24,align:'left',bold:1},{h:'Entries that month'},{h:'Reason',w:46,align:'left'},{h:'Chosen by',w:20,align:'left'},{h:'Role',w:12},{h:'Chosen on',w:12},{h:'In report period',w:10}],
+        rows:BH.map(h=>{ const row=[h.label,sname(h.id),h.name,BC.get(h.id+'|'+h.k+'|'+h.name)||0,h.note,h.by,h.byRole==='hq'?'Head Office':h.byRole==='admin'?'Admin':h.byRole?'Manager':'',h.ts?iso(dn(h.ts)):'',inP(h)?'Yes':''];
+          if(inP(h)) row.__style={0:{b:1},2:{b:1}}; return row }),freeze:1,filter:1}],
+        notes:['Every Bravo on record for the showrooms in this report, newest month first — not limited to the report period.','A Bravo chosen on any day of a month counts for the previous month. Removed choices are not listed.']}; } }catch(e){ console.warn('Bravo sheet',e) }
+  summary.blocks[0].rows=hl.map(r=>[r[0],L(r[1]),r[2]]);
+  XP.save(XP.book([summary,showrooms,execs,daily,hourly,monthly,bravo,raw,deleted]),`rak-walkins_${iso(c.a)}_${iso(c.b)}${c.isAll?'':'_'+S.store}.xlsx`);
 }
 
 function exportCsv(){ const c=CTX; if(!c)return; const q=v=>{ let x=v==null?'':String(v); if(/^[=+\-@\t]/.test(x)&&isNaN(+x)) x="'"+x; return /[",\r\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x };
@@ -4388,14 +4416,15 @@ function renderTeamNow(D,nOn,nBad,nOff,nLv,nCl){
   const el=$('#teamNow'); if(!el) return;
   const tot=D.reduce((a,x)=>a+x.rows.length,0); if(!tot){ el.hidden=true; return } el.hidden=false;
   el.innerHTML=`<span class="tn-h">Team now</span>
-    <button type="button" class="tn ok" data-go="health"><b>${nOn-nBad}</b>active</button>
-    <button type="button" class="tn ${nBad?'bad':''}" data-go="health"><b>${nBad}</b>inactive</button>
-    <button type="button" class="tn" data-go="health"><b>${nOff-nLv}</b>off duty</button>
-    <button type="button" class="tn ${D.reduce((a,x)=>a+x.absent.length,0)?'bad':''}" data-go="health"><b>${D.reduce((a,x)=>a+x.absent.length,0)}</b>no duty hours</button>
-    <button type="button" class="tn lv" data-go="leave"><b>${nLv}</b>annual leave</button>
+    <button type="button" class="tn ok" data-go="health" data-ops="active" title="Show only these executives"><b>${nOn-nBad}</b>active</button>
+    <button type="button" class="tn ${nBad?'bad':''}" data-go="health" data-ops="bad" title="Show only these executives"><b>${nBad}</b>inactive</button>
+    <button type="button" class="tn" data-go="health" data-ops="off" title="Show only these executives"><b>${nOff-nLv}</b>off duty</button>
+    <button type="button" class="tn ${D.reduce((a,x)=>a+x.absent.length,0)?'bad':''}" data-go="health" data-ops="absent" title="Show only these executives"><b>${D.reduce((a,x)=>a+x.absent.length,0)}</b>no duty hours</button>
+    <button type="button" class="tn lv" data-go="health" data-ops="leave" title="Show only these executives"><b>${nLv}</b>annual leave</button>
     ${nCl?`<span class="tn"><b>${nCl}</b>closed today</span>`:''}`;
 }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#teamNow [data-go]'); if(!b) return;
+  if(b.dataset.ops){ opsShow(b.dataset.ops); return }
   if(b.dataset.go==='leave'){ setTab('health',false); setTimeout(()=>{ const s=$('#leaveSec'); if(s) s.scrollIntoView({behavior:'smooth',block:'start'}) },120) } else setTab(b.dataset.go,true) });
 /* v3.3 · who is on annual leave across the showrooms, next 14 days */
 function renderLeaveCal(){
@@ -4832,14 +4861,15 @@ function renderNetOps(c){
   const ms=monthStart(c.today);
   for(const id of ids){ const R=storeReport(id); ros+=R.rows.length; on+=R.onDuty.length; act+=R.active.length; idle+=R.idle.length; warn+=R.near.length; abs+=R.absent.length+R.nodty.length; lv+=R.leave.length; off+=R.off.length;
     if(!openNow(id,now)[0]) open++; const t=+((S.cfg[id]||{}).monthlyTarget)||0; if(t){ tg+=t; const m=S.raw[id]; if(m) for(const r of m.values()) if(r.d>=ms&&r.d<=c.today&&r.t<=now) mtd+=r.c } }
-  const T=[['On shift',on,'var(--good)',`of ${ros} on the rosters`,'health'],['Active now',act,'var(--good)','logged within the hour or on shift','health'],
-    ['Inactivity warning',warn,'var(--warn)','over 70% of the limit','health'],['Inactive',idle,'var(--crit)','over their showroom’s limit','health'],
-    ['No duty hours',abs,'var(--crit)','absent / not checked in','health'],['On leave',lv,'#76589E','approved annual leave','leave'],
-    ['Off duty',off,'var(--muted)','switched off by a manager','health'],['Showrooms open',`${open}<small style="font:600 14px var(--fb);color:var(--muted)"> / ${ids.length}</small>`,'var(--gold)',tg?`network target ${Math.round(mtd/tg*100)}% reached`:'open right now','showrooms']];
-  el.innerHTML=T.map(t=>`<button type="button" class="ok-t" style="--c:${t[2]}" data-go="${t[4]}"><b>${t[1]}</b><span>${t[0]}</span><small>${t[3]}</small></button>`).join('');
+  const T=[['On shift',on,'var(--good)',`of ${ros} on the rosters`,'health','shift'],['Active now',act,'var(--good)','logged within the hour or on shift','health','on'],
+    ['Inactivity warning',warn,'var(--warn)','over 70% of the limit','health','warn'],['Inactive',idle,'var(--crit)','over their showroom’s limit','health','bad'],
+    ['No duty hours',abs,'var(--crit)','absent / not checked in','health','absent'],['On leave',lv,'#76589E','approved annual leave','health','leave'],
+    ['Off duty',off,'var(--muted)','switched off by a manager','health','off'],['Showrooms open',`${open}<small style="font:600 14px var(--fb);color:var(--muted)"> / ${ids.length}</small>`,'var(--gold)',tg?`network target ${Math.round(mtd/tg*100)}% reached`:'open right now','showrooms']];
+  el.innerHTML=T.map(t=>`<button type="button" class="ok-t" style="--c:${t[2]}" data-go="${t[4]}"${t[5]?` data-ops="${t[5]}" title="Show only these executives"`:''}><b>${t[1]}</b><span>${t[0]}</span><small>${t[3]}</small></button>`).join('');
   $('#netOpsSub').textContent=`${c.isAll?(S.hidden.size?selName(true):'All showrooms'):sname(S.store)} · ${fTime(now)} Dubai time · each showroom’s own hours`;
 }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('.ok-t[data-go]'); if(!b) return;
+  if(b.dataset.ops){ opsShow(b.dataset.ops); return }
   if(b.dataset.go==='leave'){ setTab('health',false); setTimeout(()=>{ const s=$('#leaveSec'); if(s) s.scrollIntoView({behavior:'smooth',block:'start'}) },120) }
   else if(b.dataset.go==='health'){ setTab('health',false); setTimeout(()=>{ const s=$('#opsSec'); if(s) s.scrollIntoView({behavior:'smooth',block:'start'}) },120) }
   else setTab(b.dataset.go,true) });
@@ -4874,16 +4904,23 @@ function renderNetwork(c){
 
 /* HQ operations monitor (Management & Admin) */
 let OPSF='all';
-const OPS_CATS=[['all','All'],['bad','Inactive'],['warn','Warning'],['absent','No duty hours'],['on','On shift'],['later','Later / ended'],['leave','On leave'],['off','Off duty / closed']];
+/* each filter matches one overview tile exactly, so clicking a tile shows only those executives */
+const OPS_CATS=[['all','All',()=>true],['shift','On shift',r=>r.monitored],['on','Active now',r=>r.state==='active'||r.state==='onduty'],
+  ['active','Active (not inactive)',r=>r.monitored&&r.state!=='idle',1],['warn','Inactivity warning',r=>r.state==='near'],['bad','Inactive',r=>r.state==='idle'],
+  ['absent','No duty hours',r=>r.state==='absent'||r.state==='nodty'],['later','Later / ended',r=>r.state==='scheduled'||r.state==='ended'],
+  ['leave','Annual leave',r=>r.state==='leave'],['off','Off duty',r=>!!r.locked&&!r.leave],['closed','Closed / outside hours',r=>r.state==='closed'||r.state==='outside']];
+const opsPred=k=>(OPS_CATS.find(x=>x[0]===k)||OPS_CATS[0])[2];
 const opsCat=r=>r.state==='idle'?'bad':r.state==='near'?'warn':(r.state==='absent'||r.state==='nodty')?'absent':(r.state==='active'||r.state==='onduty')?'on':(r.state==='scheduled'||r.state==='ended')?'later':r.state==='leave'?'leave':'off';
 function renderOpsMonitor(c){
   const el=$('#tblOps'); if(!el) return;
   const ids=c.isAll?S.stores:[S.store], rows=[];
   for(const id of ids){ const R=storeReport(id); R.rows.forEach(r=>rows.push({id,r,cat:opsCat(r),lim:R.lim})) }
-  const cnt=k=>k==='all'?rows.length:rows.filter(x=>x.cat===k).length;
-  $('#opsF').innerHTML=OPS_CATS.map(([k,l])=>`<button type="button" data-of="${k}" aria-pressed="${OPSF===k}">${l}<i>${cnt(k)}</i></button>`).join('');
+  if(!OPS_CATS.some(x=>x[0]===OPSF)) OPSF='all';
+  const cnt=k=>rows.filter(x=>opsPred(k)(x.r)).length, cur=OPS_CATS.find(x=>x[0]===OPSF);
+  $('#opsF').innerHTML=OPS_CATS.filter(x=>!x[3]||x[0]===OPSF).map(([k,l])=>`<button type="button" data-of="${k}" aria-pressed="${OPSF===k}">${l}<i>${cnt(k)}</i></button>`).join('')+
+    (OPSF!=='all'?`<span class="ops-only">Showing only <b>${esc(cur[1].toLowerCase())}</b> · ${cnt(OPSF)} of ${rows.length}<button type="button" data-of="all">Show everyone</button></span>`:'');
   const rk={bad:0,absent:1,warn:2,on:3,later:4,leave:5,off:6};
-  const vis=rows.filter(x=>OPSF==='all'||x.cat===OPSF).sort((a,b)=>rk[a.cat]-rk[b.cat]||b.r.idle-a.r.idle||sname(a.id).localeCompare(sname(b.id))||a.r.n.localeCompare(b.r.n));
+  const vis=rows.filter(x=>opsPred(OPSF)(x.r)).sort((a,b)=>rk[a.cat]-rk[b.cat]||b.r.idle-a.r.idle||sname(a.id).localeCompare(sname(b.id))||a.r.n.localeCompare(b.r.n));
   $('#opsSub').textContent=`${rows.length} executives · ${ids.length} showroom${ids.length===1?'':'s'} · inactivity counted only inside assigned hours ∩ opening hours`;
   el.innerHTML=`<thead><tr><th>Showroom</th><th>Executive</th><th>Status now</th><th>Today's hours</th><th>Set by</th><th>Inactive</th><th>Last entry</th></tr></thead><tbody>`+
     (vis.length?vis.map(({id,r,lim})=>`<tr><td><button type="button" class="lnk" data-store="${esc(id)}">${esc(short(id))}</button></td><td><span class="nm">${esc(r.n)}</span></td>
@@ -4894,6 +4931,9 @@ function renderOpsMonitor(c){
       <td class="mut">${r.last?ago(r.last):'never'}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">Nobody in this category right now.</td></tr>`)+'</tbody>';
 }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-of]'); if(!b) return; OPSF=b.dataset.of; if(CTX) renderOpsMonitor(CTX) });
+/* overview tile → Operations monitor showing only that group */
+function opsShow(k){ OPSF=k; setTab('health',false); if(CTX) renderOpsMonitor(CTX);
+  setTimeout(()=>{ const s=$('#opsSec'); if(s){ s.scrollIntoView({behavior:'smooth',block:'start'}); s.classList.remove('ops-flash'); void s.offsetWidth; s.classList.add('ops-flash') } },120) }
 setInterval(()=>{ if(!CTX||document.hidden) return; if(S.tab==='overview'){ renderNetOps(CTX); renderNetwork(CTX) } if(S.tab==='health') renderOpsMonitor(CTX) },60e3);
 
 /* staffing insights for "What stands out": attendance, punctuality, rush-hour cover, productivity per staffed hour */
@@ -5209,28 +5249,72 @@ el('hqMOut').onclick=()=>{ menu.hidden=true; logout(); };
   const p2=n=>String(n).padStart(2,'0');
   const bKey=()=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-1);return d.getFullYear()+'-'+p2(d.getMonth()+1)};
   const kLbl=k=>MONTHS[+k.slice(5)-1]+' '+k.slice(0,4);
+  const okKey=k=>/^\d{4}-\d{2}$/.test(k)&&+k.slice(5)>=1&&+k.slice(5)<=12;
   const cur=id=>{const b=S.cfg&&S.cfg[id]&&S.cfg[id].bravo; const k=bKey(); return b&&b[k]&&b[k].name?b[k]:null};
   function counts(id,k){const [y,m]=k.split('-').map(Number),f=new Date(y,m-1,1).getTime(),t=new Date(y,m,1).getTime(),o={};
     (S.recs||[]).forEach(r=>{if(r.s===id&&r.t>=f&&r.t<t)o[r.e]=(o[r.e]||0)+r.c}); return o}
-  let drawn='', strip='', lastMsg=['',''];
-  function draw(){
+  /* every Bravo ever chosen, newest month first — used by the history panel and the Excel report */
+  function history(ids){
+    ids=ids||[...(S.allStores||[])]; const out=[];
+    for(const id of ids){ const b=(S.cfg&&S.cfg[id]&&S.cfg[id].bravo)||{};
+      for(const k in b){ const v=b[k]; if(v&&v.name&&okKey(k)) out.push({k,label:kLbl(k),id,name:v.name,note:v.note||'',by:v.by||'',byRole:v.byRole||'',ts:+v.ts||0}) } }
+    return out.sort((a,b)=>b.k.localeCompare(a.k)||String(sname(a.id)).localeCompare(String(sname(b.id))));
+  }
+  /* entries logged by each Bravo in their month (one pass over the records) */
+  function historyCounts(H){
+    const want=new Map(H.map(h=>[h.id+'|'+h.k+'|'+h.name,0])); if(!want.size) return want;
+    for(const r of (S.recs||[])){ const d=new Date(r.t), key=r.s+'|'+d.getFullYear()+'-'+p2(d.getMonth()+1)+'|'+r.e; if(want.has(key)) want.set(key,want.get(key)+r.c) }
+    return want;
+  }
+  window.bravoHistory=history; window.bravoHistoryCounts=historyCounts; window.bravoMonthLabel=kLbl;
+
+  let drawn='', strip='', lastMsg=['',''], hxOpen=false, hxMonth='all';
+  const fWhen=ts=>ts?new Date(ts).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Dubai'}):'';
+  function histHtml(){
+    const H=history(), months=[...new Set(H.map(h=>h.k))];
+    if(hxMonth!=='all'&&!months.includes(hxMonth)) hxMonth='all';
+    const vis=H.filter(h=>hxMonth==='all'||h.k===hxMonth), C=historyCounts(vis);
+    const chips=`<div class="ops-f bv-hf"><button type="button" data-bvm="all" aria-pressed="${hxMonth==='all'}">All months<i>${H.length}</i></button>${months.map(k=>`<button type="button" data-bvm="${k}" aria-pressed="${hxMonth===k}">${esc(kLbl(k))}<i>${H.filter(h=>h.k===k).length}</i></button>`).join('')}</div>`;
+    if(!H.length) return `<p class="note" style="margin:6px 0 0">No Bravo has been chosen yet.</p>`;
+    let last='';
+    const rows=vis.map(h=>{ const n=C.get(h.id+'|'+h.k+'|'+h.name)||0, head=h.k!==last&&hxMonth==='all'?`<tr class="bv-hm"><td colspan="6">🏆 ${esc(h.label)} · ${H.filter(x=>x.k===h.k).length} of ${(S.allStores||[]).length} showrooms</td></tr>`:''; last=h.k;
+      return head+`<tr><td>${esc(h.label)}</td><td>${esc(short(h.id))}</td><td><b>${esc(h.name)}</b>${n>0?`<small> · ${fmt(n)} entries</small>`:''}</td><td class="mut">${h.note?esc(h.note):'—'}</td>
+        <td class="mut">${esc(h.by||'—')}${h.byRole==='hq'?' · Head Office':h.byRole?' · '+esc(h.byRole==='admin'?'Admin':'Manager'):''}${h.ts?`<br><small>${esc(fWhen(h.ts))}</small>`:''}</td>
+        <td><button type="button" class="btn bv-rm" data-id="${esc(h.id)}" data-k="${h.k}" data-n="${esc(h.name)}">Remove</button></td></tr>` }).join('');
+    return chips+`<div class="tw"><table class="bv-ht"><thead><tr><th>Month</th><th>Showroom</th><th>Bravo</th><th>Reason</th><th>Chosen by</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+  function draw(force){
     const box=document.getElementById('bravoHQ'), st=document.getElementById('bravoStrip'); if(!box) return;
     const k=bKey(), ids=[...(S.allStores||[])];
-    const sig=k+'|'+ids.map(id=>{const b=cur(id);return id+':'+(b?b.name+b.note+b.by:'')+':'+(S.roster[id]||[]).length}).join(',')+'|'+(S.recs||[]).length;
+    const allB=ids.map(id=>id+':'+JSON.stringify((S.cfg&&S.cfg[id]&&S.cfg[id].bravo)||{})).join(',');
+    const sig=k+'|'+allB+'|'+ids.map(id=>(S.roster[id]||[]).length).join(',')+'|'+(S.recs||[]).length+'|'+hxOpen+'|'+hxMonth;
     // overview strip
     const won=ids.map(id=>[id,cur(id)]).filter(x=>x[1]);
     const sh=won.map(([id,b])=>`<div class="bvs"><span class="bvs-t">🏆</span><div><b>${esc(b.name)}</b><small>${esc(short(id))}</small></div></div>`).join('');
     if(st){ if(sh!==strip){strip=sh; st.querySelector('.bvs-list').innerHTML=sh; st.querySelector('.bvs-h small').textContent=`Bravo of ${kLbl(k)} · ${won.length} of ${ids.length} showrooms`;} st.hidden=!won.length }
-    if(sig===drawn||box.contains(document.activeElement)) return; drawn=sig;
-    box.innerHTML=`<div class="bv-top"><span class="bv-m">🏆 Bravo of <b>${esc(kLbl(k))}</b></span><span class="note">Chosen on sales performance and overall contribution. Whatever day you choose, it counts for the previous month and shows on the showroom's cards and Live Feed all this month.</span></div>
+    if(!force&&(sig===drawn||box.contains(document.activeElement)&&!document.activeElement.matches('button'))) return; drawn=sig;
+    const nH=history().length;
+    box.innerHTML=`<div class="bv-top"><span class="bv-m">🏆 Bravo of <b>${esc(kLbl(k))}</b></span><span class="note">Chosen on sales performance and overall contribution. Whatever day you choose, it counts for the previous month and shows on the showroom's cards and Live Feed all this month. Chose the wrong person? Use <b>Remove</b>.</span></div>
       <div class="bv-rows">${ids.map(id=>{const b=cur(id),c=counts(id,k),ros=[...(S.roster[id]||[])].sort((x,y)=>(c[y]||0)-(c[x]||0)||x.localeCompare(y));
         return `<div class="bv-row${b?' done':''}" data-id="${esc(id)}"><div class="bv-s"><b>${esc(short(id))}</b><small>${b?`🏆 ${esc(b.name)}`:'Not chosen yet'}</small></div>
           <select class="bv-sel" aria-label="Executive for ${esc(short(id))}">${ros.map((n,i)=>`<option value="${esc(n)}"${b?(b.name===n?' selected':''):(i===0?' selected':'')}>${esc(n)} — ${Math.max(0,c[n]||0)}</option>`).join('')||'<option value="">No executives</option>'}</select>
           <input class="bv-note" maxlength="120" placeholder="Reason (shown in the Live Feed)" value="${b&&b.note?esc(b.note):''}">
-          <button class="btn${b?'':' pri'} bv-go" type="button"${ros.length?'':' disabled'}>${b?'Update':'Announce'}</button></div>`}).join('')}</div>
-      <p class="mmsg${lastMsg[1]?' '+lastMsg[1]:''}" id="bvMsg">${esc(lastMsg[0])}</p>`;
+          <div class="bv-btns"><button class="btn${b?'':' pri'} bv-go" type="button"${ros.length?'':' disabled'}>${b?'Update':'Announce'}</button>${b?`<button class="btn bv-rm" type="button" data-id="${esc(id)}" data-k="${k}" data-n="${esc(b.name)}" title="Remove ${esc(b.name)} as Bravo of ${esc(kLbl(k))}">Remove</button>`:''}</div></div>`}).join('')}</div>
+      <p class="mmsg${lastMsg[1]?' '+lastMsg[1]:''}" id="bvMsg">${esc(lastMsg[0])}</p>
+      <div class="bv-hx"><button type="button" class="btn bv-hbtn" aria-expanded="${hxOpen}">${hxOpen?'▾':'▸'} Bravo history · all months <i>${nH}</i></button>
+        ${hxOpen?`<div class="bv-hbody">${histHtml()}</div>`:''}</div>`;
+  }
+  async function remove(id,k,name){
+    if(!confirm(`Remove ${name} as Bravo of ${kLbl(k)} at ${short(id)}?\n\nIt disappears from the showroom's screens, Live Feed and history.`)) return;
+    try{ await mPatch({[`stores/${id}/settings/bravo/${k}`]:null});
+      if(S.cfg[id]&&S.cfg[id].bravo){ const nb=Object.assign({},S.cfg[id].bravo); delete nb[k]; S.cfg[id].bravo=nb }
+      lastMsg=[`${name} removed as Bravo of ${kLbl(k)} at ${short(id)}.`,'ok']; drawn=''; draw(true);
+    }catch(err){ lastMsg=["Couldn't remove: "+String(err&&err.message||err).replace('stores/$store/broadcasts','stores/$store/settings'),'err']; drawn=''; draw(true) }
   }
   document.addEventListener('click',async e=>{
+    const hb=e.target.closest('.bv-hbtn'); if(hb){ hxOpen=!hxOpen; draw(true); return }
+    const mb=e.target.closest('[data-bvm]'); if(mb){ hxMonth=mb.dataset.bvm; draw(true); return }
+    const rm=e.target.closest('.bv-rm'); if(rm){ rm.disabled=true; await remove(rm.dataset.id,rm.dataset.k,rm.dataset.n); rm.disabled=false; return }
     const b=e.target.closest('.bv-go'); if(!b) return;
     const row=b.closest('.bv-row'), id=row.dataset.id, name=row.querySelector('.bv-sel').value, note=row.querySelector('.bv-note').value.trim(), k=bKey(), old=cur(id), msg=document.getElementById('bvMsg');
     if(!name) return;
@@ -5239,7 +5323,7 @@ el('hqMOut').onclick=()=>{ menu.hidden=true; logout(); };
     b.disabled=true; msg.className='mmsg'; msg.textContent='Saving…';
     try{ await mPatch({[`stores/${id}/settings/bravo/${k}`]:rec});
       S.cfg[id]=S.cfg[id]||{}; S.cfg[id].bravo=Object.assign({},S.cfg[id].bravo||{},{[k]:rec}); drawn='';
-      lastMsg=[`🏆 ${name} is Bravo of ${kLbl(k)} at ${short(id)} — it's on their screens now.`,'ok']; draw();
+      lastMsg=[`🏆 ${name} is Bravo of ${kLbl(k)} at ${short(id)} — it's on their screens now.`,'ok']; draw(true);
     }catch(err){ lastMsg=[String(err&&err.message||err).replace('stores/$store/broadcasts','stores/$store/settings'),'err']; msg.className='mmsg err'; msg.textContent=lastMsg[0]; b.disabled=false }
   });
   setInterval(()=>{try{draw()}catch(e){}},2000); setTimeout(()=>{try{draw()}catch(e){}},600);
@@ -5269,6 +5353,9 @@ function renderReports(c){
   const el=$('#repPreview'); if(!el) return;
   const dl=delRows().filter(x=>{const d=dn(x.at);return d>=c.a&&d<=c.b&&(c.isAll||x.id===S.store)}).length;
   const ids=c.isAll?S.stores:[S.store], I=storeIssues();
+  const BH=typeof window.bravoHistory==='function'?window.bravoHistory(ids):[], nBH=BH.length, BM=[...new Set(BH.map(h=>h.k))];
+  const BHrows=nBH?`<details class="rep-bv"><summary><b>🏆 Bravo history</b> — ${nBH} Bravo${nBH===1?'':'s'} across ${BM.length} month${BM.length===1?'':'s'} (included in the Excel workbook)</summary>
+      <div class="tw"><table class="bv-ht"><thead><tr><th>Month</th><th>Showroom</th><th>Bravo</th><th>Reason</th></tr></thead><tbody>${BH.map(h=>`<tr><td>${esc(h.label)}</td><td>${esc(short(h.id))}</td><td><b>${esc(h.name)}</b></td><td class="mut">${h.note?esc(h.note):'—'}</td></tr>`).join('')}</tbody></table></div></details>`:'';
   $('#repSub').textContent='Built from the data already on this device — opening this page downloads nothing';
   el.innerHTML=`<div class="rep-grid">
       <div class="rep-k"><span>Period</span><b>${esc(fRange(c.a,c.b))}</b></div>
@@ -5277,7 +5364,8 @@ function renderReports(c){
       <div class="rep-k"><span>Channel</span><b data-keep>${esc(CH_LABEL[S.ch])}</b></div>
       <div class="rep-k"><span>Entries in period</span><b>${fmt(c.cur.n)} rows · ${fmt(c.cur.total)} total</b></div>
       <div class="rep-k"><span data-keep>Walk-ins · phone</span><b data-keep>${fmt(P0(c.spl.t.walkin))} · ${fmt(P0(c.spl.t.phone))}</b></div></div>
-    <p class="sub" style="margin:0 0 6px"><b>Excel workbook</b> — sheets: Summary &amp; highlights · Showrooms · Executives · Daily · Hours &amp; weekdays · Month by month · Raw entries${dl?` · Deleted (${fmt(dl)})`:''}</p>
+    <p class="sub" style="margin:0 0 6px"><b>Excel workbook</b> — sheets: Summary &amp; highlights · Showrooms · Executives · Daily · Hours &amp; weekdays · Month by month${nBH?` · Bravo of the month (${nBH})`:''} · Raw entries${dl?` · Deleted (${fmt(dl)})`:''}</p>
+    ${BHrows}
     <p class="sub" style="margin:0 0 6px"><b>CSV</b> — one row per entry in the period (date, time, weekday, showroom, executive, type, count), UTF-8.</p>
     ${I.failed.length?`<p class="sub" style="color:var(--down);margin:6px 0 0">Not in this report (unavailable right now): ${I.failed.map(id=>esc(sname(id))).join(', ')}</p>`:''}
     ${S.demo?'<p class="sub" style="color:var(--down);margin:6px 0 0"><b>Sample data</b> — the export will be marked SAMPLE DATA.</p>':''}
